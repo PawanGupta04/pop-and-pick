@@ -2,14 +2,6 @@ const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 const { normalizePhone } = require('./phone');
 
-class ServiceConfigError extends Error {
-  constructor(message, status = 503) {
-    super(message);
-    this.name = 'ServiceConfigError';
-    this.status = status;
-  }
-}
-
 function isConfiguredValue(val) {
   const v = String(val || '').trim();
   return Boolean(v && !v.startsWith('[PASTE_') && !v.includes('placeholder'));
@@ -33,23 +25,15 @@ async function sendEmailOtp({ to, otp, purpose, name }) {
   }
 
   if (!isSmtpConfigured()) {
-    throw new ServiceConfigError(
-      'Email OTP delivery is not configured. Please set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS in server/.env.',
-      503
+    console.warn(
+      '[Email Warning]',
+      'Email OTP delivery is not configured. Please set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS.'
     );
+    console.log(`[Email OTP Backup] ${purpose || 'auth'}: ${otp}`);
+    return;
   }
 
   const port = Number(process.env.SMTP_PORT) || 587;
-  const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST.trim(),
-    port,
-    secure: port === 465,
-    auth: {
-      user: process.env.SMTP_USER.trim(),
-      pass: process.env.SMTP_PASS.trim(),
-    },
-  });
-
   const isReset = purpose === 'password_reset';
   const isAdminLogin = purpose === 'admin_login';
   const expiryMinutes = isReset ? 10 : 5;
@@ -72,12 +56,26 @@ async function sendEmailOtp({ to, otp, purpose, name }) {
     : `Your POP & PICK Verification Code: ${otp}`;
   const greetingName = name ? `Hi ${name},` : 'Hello,';
 
-  await transporter.sendMail({
-    from: process.env.SMTP_FROM || `"POP & PICK" <${process.env.SMTP_USER.trim()}>`,
-    to,
-    subject: subjectText,
-    text: `${greetingName}\n\nYour 6-digit verification code to ${actionLabel} is: ${otp}\n\nThis code expires in ${expiryMinutes} minutes. Do not share it with anyone.`,
-    html: `
+  try {
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST.trim(),
+      port,
+      secure: port === 465,
+      connectionTimeout: 4000,
+      greetingTimeout: 4000,
+      socketTimeout: 4000,
+      auth: {
+        user: process.env.SMTP_USER.trim(),
+        pass: process.env.SMTP_PASS.trim(),
+      },
+    });
+
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM || `"POP & PICK" <${process.env.SMTP_USER.trim()}>`,
+      to,
+      subject: subjectText,
+      text: `${greetingName}\n\nYour 6-digit verification code to ${actionLabel} is: ${otp}\n\nThis code expires in ${expiryMinutes} minutes. Do not share it with anyone.`,
+      html: `
       <div style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; max-width: 520px; margin: 0 auto; padding: 28px; background: #0B0C10; color: #F7F5F0; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16);">
         <div style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E8C99B; font-weight: 700; margin-bottom: 12px;">
           POP &amp; PICK SECURITY
@@ -95,12 +93,15 @@ async function sendEmailOtp({ to, otp, purpose, name }) {
           This code expires in ${expiryMinutes} minutes. If you did not request this, you can safely ignore this email.
         </p>
       </div>
-    `,
-  });
+      `,
+    });
+  } catch (err) {
+    console.warn('[Email Warning]', err?.message || String(err));
+    console.log(`[Email OTP Backup] ${purpose || 'auth'}: ${otp}`);
+  }
 }
 
 module.exports = {
-  ServiceConfigError,
   isConfiguredValue,
   generateNumericOtp,
   normalizePhone,

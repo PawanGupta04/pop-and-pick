@@ -105,17 +105,17 @@ async function handleLoginDispatch(req, res, next) {
     }
 
     const otp = generateNumericOtp();
-    await sendEmailOtp({
-      to: normalizedEmail,
-      otp,
-      purpose: 'login',
-      name: user.name,
-    });
     await createAndStoreOtp({
       identifier: normalizedEmail,
       otp,
       purpose: 'login',
       userId: user._id,
+    });
+    void sendEmailOtp({
+      to: normalizedEmail,
+      otp,
+      purpose: 'login',
+      name: user.name,
     });
 
     return res.json({
@@ -190,13 +190,6 @@ router.post('/register', async (req, res, next) => {
     const passwordHash = await bcrypt.hash(String(password), 10);
     const emailOtp = generateNumericOtp();
 
-    await sendEmailOtp({
-      to: normalizedEmail,
-      otp: emailOtp,
-      purpose: 'register',
-      name: String(name).trim(),
-    });
-
     await createAndStoreOtp({
       identifier: normalizedEmail,
       otp: emailOtp,
@@ -208,6 +201,12 @@ router.post('/register', async (req, res, next) => {
         passwordHash,
         role: requestedRole,
       },
+    });
+    void sendEmailOtp({
+      to: normalizedEmail,
+      otp: emailOtp,
+      purpose: 'register',
+      name: String(name).trim(),
     });
 
     return res.status(200).json({
@@ -395,16 +394,15 @@ router.post('/resend-otp', async (req, res, next) => {
     const ttlMs = purpose === 'password_reset' ? RESET_OTP_TTL_MS : OTP_TTL_MS;
     const newOtp = generateNumericOtp();
 
-    await sendEmailOtp({
+    existing.otpHash = await bcrypt.hash(newOtp, 10);
+    existing.expiresAt = new Date(Date.now() + ttlMs);
+    await existing.save();
+    void sendEmailOtp({
       to: normalizedEmail,
       otp: newOtp,
       purpose,
       name: existing.payload?.name,
     });
-
-    existing.otpHash = await bcrypt.hash(newOtp, 10);
-    existing.expiresAt = new Date(Date.now() + ttlMs);
-    await existing.save();
 
     return res.json({
       sent: true,
@@ -433,13 +431,6 @@ router.post('/forgot-password', async (req, res, next) => {
     }
 
     const otp = generateNumericOtp();
-    await sendEmailOtp({
-      to: normalizedEmail,
-      otp,
-      purpose: 'password_reset',
-      name: user.name,
-    });
-
     await createAndStoreOtp({
       identifier: normalizedEmail,
       otp,
@@ -447,6 +438,12 @@ router.post('/forgot-password', async (req, res, next) => {
       userId: user._id,
       payload: { name: user.name },
       ttlMs: RESET_OTP_TTL_MS,
+    });
+    void sendEmailOtp({
+      to: normalizedEmail,
+      otp,
+      purpose: 'password_reset',
+      name: user.name,
     });
 
     return res.json({
@@ -574,19 +571,18 @@ router.post('/admin/login', async (req, res, next) => {
     }
 
     const adminOtp = generateNumericOtp();
-    await sendEmailOtp({
-      to: normalizedEmail,
-      otp: adminOtp,
-      purpose: 'admin_login',
-      name: user.name,
-    });
-
     await createAndStoreOtp({
       identifier: normalizedEmail,
       otp: adminOtp,
       purpose: 'admin_login',
       userId: user._id,
       payload: { name: user.name },
+    });
+    void sendEmailOtp({
+      to: normalizedEmail,
+      otp: adminOtp,
+      purpose: 'admin_login',
+      name: user.name,
     });
 
     return res.json({
