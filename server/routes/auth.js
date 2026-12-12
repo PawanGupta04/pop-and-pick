@@ -32,6 +32,12 @@ function isAuthorizedAdminEmail(email) {
   return normalized === PRIMARY_ADMIN_EMAIL && isAdminEmail(normalized);
 }
 
+function dispatchEmailOtp(options) {
+  void sendEmailOtp(options).catch((err) => {
+    console.warn('[Email Warning]', err?.message || String(err));
+  });
+}
+
 async function createAndStoreOtp({
   identifier,
   otp,
@@ -111,7 +117,7 @@ async function handleLoginDispatch(req, res, next) {
       purpose: 'login',
       userId: user._id,
     });
-    void sendEmailOtp({
+    dispatchEmailOtp({
       to: normalizedEmail,
       otp,
       purpose: 'login',
@@ -202,7 +208,7 @@ router.post('/register', async (req, res, next) => {
         role: requestedRole,
       },
     });
-    void sendEmailOtp({
+    dispatchEmailOtp({
       to: normalizedEmail,
       otp: emailOtp,
       purpose: 'register',
@@ -397,7 +403,7 @@ router.post('/resend-otp', async (req, res, next) => {
     existing.otpHash = await bcrypt.hash(newOtp, 10);
     existing.expiresAt = new Date(Date.now() + ttlMs);
     await existing.save();
-    void sendEmailOtp({
+    dispatchEmailOtp({
       to: normalizedEmail,
       otp: newOtp,
       purpose,
@@ -439,7 +445,7 @@ router.post('/forgot-password', async (req, res, next) => {
       payload: { name: user.name },
       ttlMs: RESET_OTP_TTL_MS,
     });
-    void sendEmailOtp({
+    dispatchEmailOtp({
       to: normalizedEmail,
       otp,
       purpose: 'password_reset',
@@ -578,7 +584,7 @@ router.post('/admin/login', async (req, res, next) => {
       userId: user._id,
       payload: { name: user.name },
     });
-    void sendEmailOtp({
+    dispatchEmailOtp({
       to: normalizedEmail,
       otp: adminOtp,
       purpose: 'admin_login',

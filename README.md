@@ -49,7 +49,8 @@ cp client/.env.example client/.env
 - `MONGODB_URI` — MongoDB Atlas SRV connection string
 - `IMAGEKIT_URL_ENDPOINT`, `IMAGEKIT_PUBLIC_KEY`, `IMAGEKIT_PRIVATE_KEY` — ImageKit media uploads
 - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` — Razorpay order creation & HMAC signature verification
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` — Nodemailer SMTP for Email OTP & Forgot Password
+- `BREVO_API_KEY`, `SENDER_EMAIL` — Brevo HTTPS email delivery for production (the sender must be verified with Brevo; `SMTP_USER` can be used as the sender email)
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` — local Nodemailer SMTP fallback when `BREVO_API_KEY` is not set
 - `ADMIN_EMAILS`, `ADMIN_INITIAL_PASSWORD` — Authorized admin account & bootstrap password
 - `SEED_DEFAULT_PASSWORD` *(optional)* — Password used when seeding local sample Organizer/Vendor/Attendee accounts
 
