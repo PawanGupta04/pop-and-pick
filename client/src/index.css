@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode: Warm Ivory Editorial Gallery */
+    --color-off-white: 247 245 240;     /* #F7F5F0 Warm Ivory */
+    --color-surface: 255 255 255;       /* #FFFFFF */
+    --color-mist: 224 218 206;          /* #E0DACE */
+    --color-mist-soft: 238 234 225;     /* #EEEAE1 */
+    --color-graphite: 18 19 26;         /* #12131A */
+    --color-graphite-muted: 94 91 86;   /* #5E5B56 */
+    --color-accent: 182 135 72;         /* #B68748 Brushed Bronze */
+    --color-accent-hover: 158 114 55;   /* #9E7237 */
+    --color-accent-tint: 248 240 227;   /* #F8F0E3 */
+    --color-accent-ink: 138 98 44;      /* #8A622C */
+    --color-accent-fg: 255 255 255;     /* #FFFFFF */
+    --color-violet: 185 112 92;         /* #B9705C Rose Quartz Ink */
+    --color-violet-tint: 249 236 232;   /* #F9ECE8 */
+    --color-violet-ink: 145 80 62;      /* #91503E */
+    --color-emerald: 16 185 129;        /* #10B981 */
+    --color-emerald-tint: 209 250 229;  /* #D1FAE5 */
+    --color-emerald-ink: 6 95 70;       /* #065F46 */
+    --color-amber-tint: 254 243 199;    /* #FEF3C7 */
+    --color-amber-ink: 146 64 14;       /* #92400E */
+  }
+
+  .dark {
+    /* Dark Mode (Default): Deep Obsidian-Indigo + Champagne Gold + Rose-Quartz */
+    --color-off-white: 11 12 16;        /* #0B0C10 Obsidian Noir */
+    --color-surface: 19 21 29;          /* #13151D Espresso-Indigo */
+    --color-mist: 44 48 64;             /* #2C3040 */
+    --color-mist-soft: 28 31 43;        /* #1C1F2B */
+    --color-graphite: 247 245 240;      /* #F7F5F0 Warm Ivory */
+    --color-graphite-muted: 184 181 173;/* #B8B5AD Muted Pearl */
+    --color-accent: 232 201 155;        /* #E8C99B Soft Champagne Gold */
+    --color-accent-hover: 243 217 177;  /* #F3D9B1 Luminous Champagne */
+    --color-accent-tint: 46 39 29;      /* Champagne Glass Wash */
+    --color-accent-ink: 243 217 177;    /* #F3D9B1 Champagne Text */
+    --color-accent-fg: 11 12 16;        /* #0B0C10 Deep Obsidian Text */
+    --color-violet: 217 155 130;        /* #D99B82 Iridescent Rose-Quartz */
+    --color-violet-tint: 48 33 32;      /* Rose-Quartz Wash */
+    --color-violet-ink: 238 188 168;    /* #EEBCA8 Soft Rose-Quartz */
+    --color-emerald: 16 185 129;        /* #10B981 */
+    --color-emerald-tint: 16 48 40;
+    --color-emerald-ink: 110 231 183;
+    --color-amber-tint: 56 42 18;
+    --color-amber-ink: 243 217 177;
+  }
+
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-off-white text-graphite font-body antialiased;
+  }
+
+  img,
+  video,
+  iframe,
+  .leaflet-container {
+    max-width: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html.dark body {
+    background: linear-gradient(155deg, #0B0C10 0%, #10121A 52%, #13151D 100%);
+    background-attachment: fixed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes orbDriftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -24px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbDriftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 26px, 0) scale(1.08);
+  }
+}
+
+@keyframes fadeUpReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(224, 218, 206, 0.9);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.75), 0 18px 42px rgba(18, 19, 26, 0.08);
+  }
+
+  .dark .glass-panel {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.22), 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(224, 218, 206, 0.85);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7), 0 16px 36px rgba(18, 19, 26, 0.08);
+    @apply transition-all duration-300 hover:-translate-y-1;
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .dark .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2), 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .dark .glass-card:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(243, 217, 177, 0.34);
+  }
+
+  .glass-badge-neutral {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(224, 218, 206, 0.9);
+    @apply shadow-sm;
+  }
+
+  .dark .glass-badge-neutral {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .glass-badge-live {
+    @apply bg-emerald/85 backdrop-blur-md border border-pure-white/30 text-pure-white shadow-sm;
+  }
+
+  .btn-champagne {
+    background: linear-gradient(135deg, #F3D9B1 0%, #D4A86A 100%);
+    color: #0B0C10;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 26px -8px rgba(212, 168, 106, 0.48);
+    @apply font-label font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  .btn-champagne:hover {
+    background: linear-gradient(135deg, #F8E5C8 0%, #DFB578 100%);
+  }
+
+  .live-dot-glow {
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.85);
+  }
+
+  .animate-orb-slow {
+    animation: orbDriftSlow 18s ease-in-out infinite;
+  }
+
+  .animate-orb-reverse {
+    animation: orbDriftReverse 22s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUpReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .page-main {
+    @apply flex-1 flex flex-col gap-12 md:gap-16 py-10 md:py-14;
+  }
+
+  .page-section {
+    @apply px-4 sm:px-8 lg:px-12;
+  }
+
+  .page-shell {
+    @apply max-w-7xl mx-auto w-full;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tile-grid-2 {
+    @apply grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch;
+  }
+
+  .tile-grid-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch;
+  }
+
+  .tile-grid-cards {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-7 md:gap-8 items-stretch;
+  }
+
+  .tile-stack {
+    @apply flex flex-col gap-6 md:gap-7;
+  }
+
+  .workspace-grid {
+    @apply max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start;
+  }
+}
+
+select.select-pill {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.dark .leaflet-container {
+  background: #0d0d14;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(11, 12, 16, 0.78) !important;
+  color: #b8b5ad !important;
+  backdrop-filter: blur(8px);
+}
+
+.dark .leaflet-control-attribution a {
+  color: #e8c99b !important;
+}

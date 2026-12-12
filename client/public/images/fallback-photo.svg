@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F4EFE8" />
+  <circle cx="400" cy="230" r="96" fill="#FDF1EC" stroke="#D45D31" stroke-opacity="0.35" stroke-width="2" />
+  <path d="M356 218L368 188H432L444 218M356 218V274H444V218M356 218C356 229.046 364.954 238 376 238C387.046 238 396 229.046 396 218C396 229.046 404.954 238 416 238C427.046 238 436 229.046 436 218" stroke="#D45D31" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="400" y="365" text-anchor="middle" fill="#686058" font-family="Inter, sans-serif" font-size="18" font-weight="600" letter-spacing="1.5">POP &amp; PICK EVENT MARKETPLACE</text>
+</svg>

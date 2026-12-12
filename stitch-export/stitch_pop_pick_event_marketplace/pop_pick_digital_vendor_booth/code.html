@@ -1,0 +1,743 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bombay Smash Co. (Stall B-04) | POP &amp; PICK Digital Booth</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'off-white': '#F7F7F5',
+            'white': '#FFFFFF',
+            'mist': '#E8E9E5',
+            'mist-soft': '#F0F1EE',
+            'graphite': '#222724',
+            'graphite-muted': '#59605B',
+            'forest': '#587463',
+            'forest-hover': '#486051',
+            'forest-tint': '#EBF0ED',
+            'forest-ink': '#364A3E',
+            'amber-tint': '#F6F1E4',
+            'amber-ink': '#6B5218',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-sm': '40px',
+            'section-lg': '64px',
+          },
+          boxShadow: {
+            'subtle': '0 1px 2px rgba(34, 39, 36, 0.04), 0 8px 24px -12px rgba(34, 39, 36, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-off-white text-graphite font-body antialiased selection:bg-forest selection:text-white">
+
+  <div class="min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Consistent Top Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 border-b border-mist">
+      <nav aria-label="Primary Navigation" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Brand Wordmark + Back Breadcrumb -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest rounded-sm py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-forest text-white">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            </span>
+            <span class="font-display text-title-lg tracking-tight text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+          </a>
+          <span class="hidden sm:inline-block h-5 w-px bg-mist shrink-0" aria-hidden="true"></span>
+          <a href="../event-details-minimal/PopAndPickEventDetails.html" class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-md text-graphite-muted hover:text-forest-ink transition-colors truncate" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Karan Aujla Live</span>
+          </a>
+        </div>
+
+        <!-- Center Navigation Links -->
+        <ul class="hidden xl:flex items-center gap-gutter-lg">
+          <li>
+            <a href="../map-discovery-minimal/PopAndPickMapDiscovery.html" class="font-label text-label-lg text-graphite hover:text-forest transition-colors" data-design-text-token="label-lg">Events</a>
+          </li>
+          <li>
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#categories" class="font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">Categories</a>
+          </li>
+          <li>
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#how-it-works" class="font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">How It Works</a>
+          </li>
+          <li>
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">Organizers &amp; Vendors</a>
+          </li>
+        </ul>
+
+        <!-- Right: Theme Toggle, Login, Sign Up, Cart Badge -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist bg-white text-graphite-muted hover:text-graphite hover:border-forest transition-colors">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="hidden md:inline-flex items-center justify-center px-gutter-md h-10 rounded-full font-label text-label-lg text-graphite hover:bg-mist-soft transition-colors" data-design-text-token="label-lg">
+            Login
+          </a>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="hidden sm:inline-flex items-center justify-center px-gutter-lg h-10 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors" data-design-text-token="label-lg">
+            Sign Up
+          </a>
+          <a href="#order-summary" class="inline-flex items-center gap-gutter-xs px-gutter-md h-10 rounded-full bg-forest-tint border border-mist text-forest-ink font-label text-label-md hover:border-forest transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span id="header-cart-count" class="tabular-nums" data-design-text-token="label-md">2 items</span>
+          </a>
+          <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist bg-white text-graphite hover:border-forest transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="fixed inset-0 z-50 hidden">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-graphite/40"></div>
+      <aside class="fixed top-0 right-0 min-h-[1024px] w-80 max-w-full bg-white border-l border-mist p-gutter-lg flex flex-col justify-between z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-title-lg text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+            <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist text-graphite hover:border-forest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Mobile links" class="flex flex-col gap-gutter-xs">
+            <a href="../event-details-minimal/PopAndPickEventDetails.html" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md bg-forest-tint font-label text-label-lg text-forest-ink" data-design-text-token="label-lg">← Back to Karan Aujla Live</a>
+            <a href="../map-discovery-minimal/PopAndPickMapDiscovery.html" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">Events</a>
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#categories" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">Categories</a>
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#how-it-works" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">How It Works</a>
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">Organizers &amp; Vendors</a>
+          </nav>
+        </div>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-mist">
+          <a href="../auth-minimal/PopAndPickAuth.html" class="mobile-nav-link inline-flex items-center justify-center w-full h-11 rounded-full border border-mist font-label text-label-lg text-graphite" data-design-text-token="label-lg">Login</a>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="mobile-nav-link inline-flex items-center justify-center w-full h-11 rounded-full bg-forest text-white font-label text-label-lg" data-design-text-token="label-lg">Sign Up</a>
+        </div>
+      </aside>
+    </div>
+
+    <main class="flex-1 flex flex-col gap-section-sm py-gutter-xl md:py-section-sm">
+
+      <!-- 2. Vendor Booth Header Banner -->
+      <section aria-labelledby="vendor-booth-title" class="px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto bg-white border border-mist rounded-xl p-gutter-lg md:p-gutter-xl shadow-subtle grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Vendor Info Column -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-forest text-white font-label text-label-sm uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-white" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm">OPEN FOR ORDERS</span>
+              </span>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-mist-soft font-mono text-mono-sm text-graphite uppercase" data-design-text-token="mono-sm">STALL B-04 • ZONE B</span>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-forest-tint font-label text-label-sm text-forest-ink" data-design-text-token="label-sm">Street Food &amp; Burgers</span>
+            </div>
+
+            <h1 id="vendor-booth-title" class="font-display text-display-lg-mobile md:text-display-lg text-graphite" data-design-text-token="display-lg">
+              Bombay Smash Co.
+            </h1>
+
+            <p class="font-body text-body-lg text-graphite-muted max-w-2xl" data-design-text-token="body-lg">
+              Live smashed double-patty burgers, loaded truffle fries, and house coolers prepared fresh at Zone B.
+            </p>
+
+            <!-- Operational Strip -->
+            <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-gutter-sm border-t border-mist text-graphite-muted">
+              <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-forest-ink tabular-nums" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">schedule</span>
+                Est. pickup wait: ~4 mins
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">timer</span>
+                Pickup Window: Hold for 15 mins after ready
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">qr_code_2</span>
+                Accepts Pre-Order &amp; On-Site QR
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Square-Cropped Stall Cover Photo -->
+          <div class="lg:col-span-4 flex justify-start lg:justify-end">
+            <div class="w-full max-w-xs aspect-square rounded-lg overflow-hidden border border-mist">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMrcCOlldJtWRzwHqOiRMA4cVahh8hUbOmNkFN_va_ItfEajxAHtb1cNNRrGvwnPG6y7bULdk6KdRzJUzhSlEC3Xm3HFxqhT-nfe_wT7ii_aMgA6xzpygoWUnK--KceEpX44fY4PcloSKQWM4dylDBHvv1Ej5r3D7JRKkK66skS9qtvvmiaH4vqiw5qSIBkyc5I5tqogyCKecIKu88KI8yHm4H9PSxMMJfMNYAyfP_VT0hybRKCE-860LaVg" alt="Bombay Smash Co. physical stall counter at Zone B" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Main Two-Column Ordering Layout (Menu Grid + Sticky Cart) -->
+      <section aria-label="Booth Menu and Order Summary" class="px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column (70% -> 8/12): Booth Menu & Live Stock Catalog -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-menu-cat="all" class="menu-tab px-gutter-md py-gutter-sm rounded-full bg-forest text-white font-label text-label-md transition-colors" data-design-text-token="label-md">All Items (6)</button>
+              <button type="button" data-menu-cat="burgers" class="menu-tab px-gutter-md py-gutter-sm rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-md transition-colors" data-design-text-token="label-md">Signature Burgers</button>
+              <button type="button" data-menu-cat="sides" class="menu-tab px-gutter-md py-gutter-sm rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-md transition-colors" data-design-text-token="label-md">Sides &amp; Fries</button>
+              <button type="button" data-menu-cat="beverages" class="menu-tab px-gutter-md py-gutter-sm rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-md transition-colors" data-design-text-token="label-md">Cold Beverages</button>
+            </div>
+
+            <!-- 2-Column Product Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+
+              <!-- Product 1: Classic Double Smash (Qty: 1) -->
+              <article data-cat="burgers" data-id="classic-smash" data-name="Classic Double Smash" data-price="349" class="product-card h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7q9tSmMK1EFHFt0LojbosnGEuaoeuH1EcwnnvtQnrrPez-fKMioon7oI8xfP4JTgf94QchDN2pDMTb9BAqtk5g64QHf5sAXsdq8s3XvqoXL-ekv6lqkBDGuMHwYSI9rqMwthBSZWaJAkQkx4mALEDEUxf63xu-8q4LORhqEcMeiXvLOshZf2yeOfNYpH0JcVD6eyXqBcByEU-ZSHT9GtUtbf8arpr1672cnsiV3bLk3MeSB3aOP-oTA6nlg" alt="Classic Double Smash burger" class="w-full h-full object-cover">
+                    <div class="absolute top-gutter-sm right-gutter-sm">
+                      <span class="px-gutter-sm py-1 rounded-full bg-white/95 border border-mist font-mono text-mono-sm text-forest-ink tabular-nums" data-design-text-token="mono-sm">14 in stock</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <h2 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Classic Double Smash</h2>
+                    <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Two seared patties, aged cheddar, house pickle sauce on brioche</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                  <span class="font-title text-title-lg text-graphite tabular-nums" data-design-text-token="title-lg">₹349</span>
+                  <div class="qty-control-slot">
+                    <div class="inline-flex items-center h-10 rounded-full bg-forest text-white px-gutter-xs gap-gutter-sm">
+                      <button type="button" data-action="dec" aria-label="Decrease quantity of Classic Double Smash" class="w-8 h-8 rounded-full hover:bg-forest-hover inline-flex items-center justify-center font-label text-label-lg">−</button>
+                      <span class="qty-value font-label text-label-md tabular-nums min-w-[16px] text-center">1</span>
+                      <button type="button" data-action="inc" aria-label="Increase quantity of Classic Double Smash" class="w-8 h-8 rounded-full hover:bg-forest-hover inline-flex items-center justify-center font-label text-label-lg">+</button>
+                    </div>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Product 2: Fiery Peri-Peri Crunch (Qty: 0 -> + Add) -->
+              <article data-cat="burgers" data-id="periperi-crunch" data-name="Fiery Peri-Peri Crunch" data-price="329" class="product-card h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMl0-F-MTGoev8LVywrU2sPIj-evYn6F3FQ28lIYvTOMEOOAjIHVnI3QCfh2JlM52_dYFOjxWojTAAX2euQquIxMUcQ8S_MsceXefPzLcPpwcGke5BDtLrGnNVlyD6BvtrpRoOUUB-0hj9k1KG8d82sX7_V2LsJB7pxjpQgpYYmtiY8bIz6fgMsgMzf4HagUq0vtahqHYyhM5iGdvKtBgQDAFceWEO9IwLOHpgRhuGWMvt6-qZOdcr5aE2Lr1wDQ" alt="Fiery Peri-Peri Crunch burger" class="w-full h-full object-cover">
+                    <div class="absolute top-gutter-sm right-gutter-sm">
+                      <span class="px-gutter-sm py-1 rounded-full bg-white/95 border border-mist font-mono text-mono-sm text-forest-ink tabular-nums" data-design-text-token="mono-sm">9 in stock</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <h2 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Fiery Peri-Peri Crunch</h2>
+                    <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Crispy spiced thigh, jalapeno slaw, smoked garlic aioli</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                  <span class="font-title text-title-lg text-graphite tabular-nums" data-design-text-token="title-lg">₹329</span>
+                  <div class="qty-control-slot">
+                    <button type="button" data-action="inc" class="inline-flex items-center justify-center px-gutter-lg h-10 rounded-full border border-forest text-forest-ink font-label text-label-md hover:bg-forest hover:text-white transition-colors">
+                      + Add
+                    </button>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Product 3: Smoked Paneer Tikka Smash (Veg) -->
+              <article data-cat="burgers" data-id="paneer-smash" data-name="Smoked Paneer Tikka Smash (Veg)" data-price="299" class="product-card h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWy9DDNgR6gjJ0TQ8lJerSh96paXZ-Xps_TKgxrymlqu2o5fE_3l4XhyF5WgCzGJNLkaTJ1Qq7Fe3fQVgvmeqd0QjiH5Nic1W7vgng8TIdAnueqMHCCyCtWu6QlnSgmpbBQZ5OuR2hxhk9GDUrWmLPZgF4aSmD6I7nlW4CKRdRklqdEqeXg9yT8tdBlDvpnmKPJlLB1sJGUru2lPXRmWtLnc92GSaOwwfGQL7kXNyEy2dFFWJYcFDevI08" alt="Smoked Paneer Tikka Smash vegetarian burger" class="w-full h-full object-cover">
+                    <div class="absolute top-gutter-sm right-gutter-sm">
+                      <span class="px-gutter-sm py-1 rounded-full bg-white/95 border border-mist font-mono text-mono-sm text-forest-ink tabular-nums" data-design-text-token="mono-sm">18 in stock</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <h2 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Smoked Paneer Tikka Smash (Veg)</h2>
+                    <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Chargrilled cottage cheese patty, mint chutney, pickled onions</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                  <span class="font-title text-title-lg text-graphite tabular-nums" data-design-text-token="title-lg">₹299</span>
+                  <div class="qty-control-slot">
+                    <button type="button" data-action="inc" class="inline-flex items-center justify-center px-gutter-lg h-10 rounded-full border border-forest text-forest-ink font-label text-label-md hover:bg-forest hover:text-white transition-colors">
+                      + Add
+                    </button>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Product 4: Truffle & Herb Crinkle Fries (Qty: 1) -->
+              <article data-cat="sides" data-id="truffle-fries" data-name="Truffle &amp; Herb Crinkle Fries" data-price="199" class="product-card h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2y0ZUDl_64JMzezWdmnBWP0H_w3RLkccZ2AwW6dBQiGYesMeZdnajJ2E8H90PgyHfVh4KOuAXdUFlOgjiz-D4MqSrryNu43w959b2orTO3nRc8oOnzk_XBYdJj0ArGcbu7DhiuY5LlpUuxOLsMiWy4x0cd6wG1L5wEnw-zQX_IIqVIJY8QH9O45m77KbUwGGub0fd-axGpOXBwQepvjAoj1LIWIdr0fuJHSEmSamG2z6waNUTxWKrT5Nc" alt="Truffle and Herb Crinkle Fries" class="w-full h-full object-cover">
+                    <div class="absolute top-gutter-sm right-gutter-sm">
+                      <span class="px-gutter-sm py-1 rounded-full bg-white/95 border border-mist font-mono text-mono-sm text-forest-ink tabular-nums" data-design-text-token="mono-sm">22 in stock</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <h2 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Truffle &amp; Herb Crinkle Fries</h2>
+                    <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Crispy skin-on fries tossed in rosemary salt and parmesan</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                  <span class="font-title text-title-lg text-graphite tabular-nums" data-design-text-token="title-lg">₹199</span>
+                  <div class="qty-control-slot">
+                    <div class="inline-flex items-center h-10 rounded-full bg-forest text-white px-gutter-xs gap-gutter-sm">
+                      <button type="button" data-action="dec" aria-label="Decrease quantity of Truffle and Herb Crinkle Fries" class="w-8 h-8 rounded-full hover:bg-forest-hover inline-flex items-center justify-center font-label text-label-lg">−</button>
+                      <span class="qty-value font-label text-label-md tabular-nums min-w-[16px] text-center">1</span>
+                      <button type="button" data-action="inc" aria-label="Increase quantity of Truffle and Herb Crinkle Fries" class="w-8 h-8 rounded-full hover:bg-forest-hover inline-flex items-center justify-center font-label text-label-lg">+</button>
+                    </div>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Product 5: Kokum & Mint Sparkling Cooler -->
+              <article data-cat="beverages" data-id="kokum-cooler" data-name="Kokum &amp; Mint Sparkling Cooler" data-price="149" class="product-card h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa088jK9PCXSsIkEHv37YPMuenrQb6DkcLnYZbxXyy2Y-kST4zKhOIPOgzmWFcf1eRt10N_07ksJ_n8wzVSKUvuD4p7bmsRlTVzLBdfC0-WFFj9TqbkrBf7-R5niBbhIv1r1wbSZ-VRpra0S52TYBLct36pOmhX9r0j_3wqYpRhd8iAahgGj8LkDlho0ePf6cSoyv5jxz2Q6hkBfG01vAt73GDbe7D0kMKZogTyzdIX_4R8P6aM2rZ84PT" alt="Kokum and Mint Sparkling Cooler" class="w-full h-full object-cover">
+                    <div class="absolute top-gutter-sm right-gutter-sm">
+                      <span class="px-gutter-sm py-1 rounded-full bg-amber-tint border border-mist font-mono text-mono-sm text-amber-ink tabular-nums" data-design-text-token="mono-sm">Low Stock: 4 left</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <h2 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Kokum &amp; Mint Sparkling Cooler</h2>
+                    <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Chilled coastal kokum reduction with fresh lime and soda</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                  <span class="font-title text-title-lg text-graphite tabular-nums" data-design-text-token="title-lg">₹149</span>
+                  <div class="qty-control-slot">
+                    <button type="button" data-action="inc" class="inline-flex items-center justify-center px-gutter-lg h-10 rounded-full border border-forest text-forest-ink font-label text-label-md hover:bg-forest hover:text-white transition-colors">
+                      + Add
+                    </button>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Product 6: Salted Caramel Brookie Cup (Sold Out) -->
+              <article data-cat="sides" data-id="brookie-cup" data-name="Salted Caramel Brookie Cup" data-price="219" class="product-card h-full bg-mist-soft/50 border border-mist rounded-xl overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div class="relative h-44 overflow-hidden bg-mist-soft">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZ6FhBTp2w-xmLYmRbDMuIWjZPd59CSWw6UM8ISH3V7N6jf5_2nIrbF7b6QVS23Mc86qytvxYSnoX3Tf0IPb5oncT5Jc4JqNn0mA7HJ2vk3cT4rUYrOiOUTzJJO_LOvx9KeNlx_DAY2ucEjvrhE72mjzW17FyNjjGy2dOwwzS5PLBDetXP5JaqKbA0YoGYLL38mvYRq-da68biQguQZ_UEcNffB2LRImeqU3td_aBXLbccxJWaA4YlwA" alt="Salted Caramel Brookie Cup" class="w-full h-full object-cover grayscale opacity-60">
+                    <div class="absolute top-gutter-sm right-gutter-sm">
+                      <span class="px-gutter-sm py-1 rounded-full bg-white border border-mist font-mono text-mono-sm text-graphite" data-design-text-token="mono-sm">Sold Out</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                    <h2 class="font-title text-title-lg text-graphite-muted" data-design-text-token="title-lg">Salted Caramel Brookie Cup</h2>
+                    <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Warm dark chocolate brookie topped with sea-salt caramel</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                  <span class="font-title text-title-lg text-graphite-muted tabular-nums" data-design-text-token="title-lg">₹219</span>
+                  <button type="button" disabled class="inline-flex items-center justify-center px-gutter-md h-10 rounded-full bg-mist border border-mist text-graphite font-label text-label-md cursor-not-allowed">
+                    Out of Stock
+                  </button>
+                </footer>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Right Column (30% -> 4/12): Sticky Order & Pickup Summary Card -->
+          <aside id="order-summary" aria-label="Your Booth Order" class="lg:col-span-4 lg:sticky lg:top-24">
+            <div class="bg-white border border-mist rounded-xl p-gutter-lg shadow-subtle flex flex-col gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-graphite" data-design-text-token="headline-md">Your Booth Order</h2>
+                <p class="font-body text-body-sm text-graphite-muted mt-gutter-xs" data-design-text-token="body-sm">Bombay Smash Co. • Stall B-04</p>
+              </div>
+
+              <!-- Order Mode Segmented Toggle -->
+              <div role="group" aria-label="Order Mode" class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-off-white border border-mist">
+                <button type="button" data-order-mode="preorder" class="order-mode-btn py-2 px-gutter-xs rounded-md bg-white border border-mist font-label text-label-sm text-graphite shadow-sm transition-colors text-center" data-design-text-token="label-sm">
+                  Pre-Order (Reserve Stock)
+                </button>
+                <button type="button" data-order-mode="onsite" class="order-mode-btn py-2 px-gutter-xs rounded-md font-label text-label-sm text-graphite-muted hover:text-graphite transition-colors text-center" data-design-text-token="label-sm">
+                  On-Site QR Pickup
+                </button>
+              </div>
+
+              <!-- Info Callout Box -->
+              <div class="rounded-lg bg-off-white border border-mist p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-forest shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <p id="order-mode-note" class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">
+                  Stock is reserved for 15 minutes once your order is marked Ready for Pickup.
+                </p>
+              </div>
+
+              <!-- Line Items -->
+              <div id="cart-items-list" class="flex flex-col gap-gutter-sm py-gutter-sm border-y border-mist">
+                <div class="flex items-center justify-between gap-gutter-sm font-body text-body-md text-graphite">
+                  <span>1× Classic Double Smash</span>
+                  <span class="font-mono text-mono-sm tabular-nums">₹349</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm font-body text-body-md text-graphite">
+                  <span>1× Truffle &amp; Herb Crinkle Fries</span>
+                  <span class="font-mono text-mono-sm tabular-nums">₹199</span>
+                </div>
+              </div>
+
+              <!-- Transparent Fee Breakdown -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between font-body text-body-sm text-graphite-muted">
+                  <span>Item Subtotal</span>
+                  <span id="summary-subtotal" class="font-mono text-mono-sm text-graphite tabular-nums">₹548</span>
+                </div>
+                <div class="flex items-center justify-between font-body text-body-sm text-graphite-muted">
+                  <span>Platform &amp; Convenience Fee</span>
+                  <span id="summary-fee" class="font-mono text-mono-sm text-graphite tabular-nums">₹12</span>
+                </div>
+                <div class="flex items-center justify-between font-body text-body-sm text-graphite-muted">
+                  <span>GST (5%)</span>
+                  <span id="summary-gst" class="font-mono text-mono-sm text-graphite tabular-nums">₹28</span>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-sm mt-gutter-xs border-t border-mist font-title text-title-lg text-graphite">
+                  <span>Total Payable</span>
+                  <span id="summary-total" class="tabular-nums">₹588</span>
+                </div>
+              </div>
+
+              <!-- Primary Pay CTA -->
+              <button id="razorpay-pay-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs w-full h-12 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors">
+                <span id="pay-btn-label" data-design-text-token="label-lg">Pay ₹588 via Razorpay</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <!-- Trust Footer -->
+              <p class="text-center font-mono text-mono-sm text-graphite-muted" data-design-text-token="mono-sm">
+                Secured by Razorpay • Instant QR Pickup Pass
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 4. Minimal Footer (Consistent with Homepage) -->
+    <footer class="px-gutter-md md:px-gutter-xl py-gutter-xl border-t border-mist bg-white">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="inline-flex items-center gap-gutter-sm self-start">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-forest text-white">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+              </span>
+              <span class="font-display text-title-lg text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+            </a>
+            <p class="font-body text-body-sm text-graphite-muted max-w-sm" data-design-text-token="body-sm">
+              An event-centred marketplace connecting physical pop-up stalls with digital ordering and express venue pickup.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Explore</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#live-events" class="hover:text-graphite" data-design-text-token="body-sm">Live Events</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#categories" class="hover:text-graphite" data-design-text-token="body-sm">Categories</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#how-it-works" class="hover:text-graphite" data-design-text-token="body-sm">How It Works</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Partners &amp; Support</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="hover:text-graphite" data-design-text-token="body-sm">For Organizers</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="hover:text-graphite" data-design-text-token="body-sm">For Stall Vendors</a></li>
+              <li><a href="#help" class="hover:text-graphite" data-design-text-token="body-sm">Pickup Support</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Legal</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="#privacy" class="hover:text-graphite" data-design-text-token="body-sm">Privacy Policy</a></li>
+              <li><a href="#terms" class="hover:text-graphite" data-design-text-token="body-sm">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-mist flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">© 2026 POP &amp; PICK. All rights reserved.</p>
+          <p class="font-mono text-mono-sm text-graphite-muted" data-design-text-token="mono-sm">Event-First Marketplace</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Razorpay & QR Pickup Pass Confirmation Modal -->
+  <div id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md">
+    <div id="checkout-modal-backdrop" class="fixed inset-0 bg-graphite/45"></div>
+    <div class="relative z-10 w-full max-w-md bg-white border border-mist rounded-xl p-gutter-xl shadow-subtle flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-forest-ink" data-design-text-token="label-sm">Razorpay Express Checkout</span>
+          <h3 id="checkout-modal-title" class="font-title text-title-lg text-graphite mt-gutter-xs" data-design-text-token="title-lg">Pickup Pass Ready</h3>
+        </div>
+        <button id="checkout-modal-close" type="button" aria-label="Close checkout modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-mist text-graphite hover:border-forest">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="checkout-modal-desc" class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md">
+        Your payment of ₹588 is ready to process. Once confirmed, show your instant QR Pickup Pass at Bombay Smash Co. (Stall B-04, Zone B).
+      </p>
+      <button id="checkout-modal-done" type="button" class="inline-flex items-center justify-center w-full h-11 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover">
+        <span data-design-text-token="label-lg">Done</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Navigation Drawer
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.add('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+      mobileLinks.forEach(function (link) { link.addEventListener('click', closeDrawer); });
+
+      // Theme Toggle Icon
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = themeBtn.getAttribute('aria-pressed') === 'true';
+          themeBtn.setAttribute('aria-pressed', String(!isDark));
+          themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+        });
+      }
+
+      // Menu Category Filtering
+      var menuTabs = document.querySelectorAll('.menu-tab');
+      var productCards = document.querySelectorAll('.product-card');
+      menuTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var cat = tab.getAttribute('data-menu-cat') || 'all';
+          menuTabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.classList.toggle('bg-forest', isSelected);
+            t.classList.toggle('text-white', isSelected);
+            t.classList.toggle('bg-white', !isSelected);
+            t.classList.toggle('border', !isSelected);
+            t.classList.toggle('border-mist', !isSelected);
+            t.classList.toggle('text-graphite', !isSelected);
+          });
+          productCards.forEach(function (card) {
+            var cardCat = card.getAttribute('data-cat') || '';
+            card.classList.toggle('hidden', cat !== 'all' && cardCat !== cat);
+          });
+        });
+      });
+
+      // Order Mode Segmented Toggle
+      var modeBtns = document.querySelectorAll('.order-mode-btn');
+      var modeNote = document.getElementById('order-mode-note');
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-order-mode');
+          modeBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('border', active);
+            b.classList.toggle('border-mist', active);
+            b.classList.toggle('text-graphite', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-graphite-muted', !active);
+          });
+          if (modeNote) {
+            modeNote.textContent = mode === 'onsite'
+              ? 'Show your instant QR Pickup Pass at Stall B-04 counter as soon as you pay.'
+              : 'Stock is reserved for 15 minutes once your order is marked Ready for Pickup.';
+          }
+        });
+      });
+
+      // Live Cart State
+      var cart = {
+        'classic-smash': { name: 'Classic Double Smash', price: 349, qty: 1 },
+        'periperi-crunch': { name: 'Fiery Peri-Peri Crunch', price: 329, qty: 0 },
+        'paneer-smash': { name: 'Smoked Paneer Tikka Smash (Veg)', price: 299, qty: 0 },
+        'truffle-fries': { name: 'Truffle & Herb Crinkle Fries', price: 199, qty: 1 },
+        'kokum-cooler': { name: 'Kokum & Mint Sparkling Cooler', price: 149, qty: 0 }
+      };
+
+      var cartListEl = document.getElementById('cart-items-list');
+      var subtotalEl = document.getElementById('summary-subtotal');
+      var feeEl = document.getElementById('summary-fee');
+      var gstEl = document.getElementById('summary-gst');
+      var totalEl = document.getElementById('summary-total');
+      var payLabelEl = document.getElementById('pay-btn-label');
+      var headerCartEl = document.getElementById('header-cart-count');
+      var checkoutDescEl = document.getElementById('checkout-modal-desc');
+
+      function renderCart() {
+        var totalItems = 0;
+        var subtotal = 0;
+        var rowsHtml = '';
+
+        Object.keys(cart).forEach(function (id) {
+          var item = cart[id];
+          if (item.qty > 0) {
+            totalItems += item.qty;
+            var lineTotal = item.price * item.qty;
+            subtotal += lineTotal;
+            rowsHtml += '<div class="flex items-center justify-between gap-gutter-sm font-body text-body-md text-graphite">' +
+              '<span>' + item.qty + '× ' + item.name + '</span>' +
+              '<span class="font-mono text-mono-sm tabular-nums">₹' + lineTotal + '</span>' +
+              '</div>';
+          }
+        });
+
+        if (!rowsHtml) {
+          rowsHtml = '<p class="font-body text-body-sm text-graphite-muted">No items selected yet.</p>';
+        }
+        if (cartListEl) cartListEl.innerHTML = rowsHtml;
+
+        var fee = totalItems > 0 ? 12 : 0;
+        var gst = totalItems > 0 ? Math.round((subtotal + fee) * 0.05) : 0;
+        var total = subtotal + fee + gst;
+
+        if (subtotalEl) subtotalEl.textContent = '₹' + subtotal;
+        if (feeEl) feeEl.textContent = '₹' + fee;
+        if (gstEl) gstEl.textContent = '₹' + gst;
+        if (totalEl) totalEl.textContent = '₹' + total;
+        if (payLabelEl) payLabelEl.textContent = 'Pay ₹' + total + ' via Razorpay';
+        if (headerCartEl) headerCartEl.textContent = totalItems + (totalItems === 1 ? ' item' : ' items');
+        if (checkoutDescEl) {
+          checkoutDescEl.textContent = 'Your payment of ₹' + total + ' is ready to process. Once confirmed, show your instant QR Pickup Pass at Bombay Smash Co. (Stall B-04, Zone B).';
+        }
+      }
+
+      function syncCardControl(card, id) {
+        var slot = card.querySelector('.qty-control-slot');
+        if (!slot || !cart[id]) return;
+        var q = cart[id].qty;
+        if (q > 0) {
+          slot.innerHTML = '<div class="inline-flex items-center h-10 rounded-full bg-forest text-white px-gutter-xs gap-gutter-sm">' +
+            '<button type="button" data-action="dec" class="w-8 h-8 rounded-full hover:bg-forest-hover inline-flex items-center justify-center font-label text-label-lg">−</button>' +
+            '<span class="qty-value font-label text-label-md tabular-nums min-w-[16px] text-center">' + q + '</span>' +
+            '<button type="button" data-action="inc" class="w-8 h-8 rounded-full hover:bg-forest-hover inline-flex items-center justify-center font-label text-label-lg">+</button>' +
+            '</div>';
+        } else {
+          slot.innerHTML = '<button type="button" data-action="inc" class="inline-flex items-center justify-center px-gutter-lg h-10 rounded-full border border-forest text-forest-ink font-label text-label-md hover:bg-forest hover:text-white transition-colors">+ Add</button>';
+        }
+      }
+
+      productCards.forEach(function (card) {
+        var id = card.getAttribute('data-id');
+        if (!id || !cart[id]) return;
+        card.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          if (action === 'inc') cart[id].qty++;
+          if (action === 'dec' && cart[id].qty > 0) cart[id].qty--;
+          syncCardControl(card, id);
+          renderCart();
+        });
+      });
+
+      // Checkout Modal
+      var modal = document.getElementById('checkout-modal');
+      var payBtn = document.getElementById('razorpay-pay-btn');
+      var modalClose = document.getElementById('checkout-modal-close');
+      var modalDone = document.getElementById('checkout-modal-done');
+      var modalBackdrop = document.getElementById('checkout-modal-backdrop');
+
+      function openModal() {
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      if (payBtn) {
+        payBtn.addEventListener('click', function () {
+          window.location.href = '../pickup-pass-minimal/PopAndPickPickupPass.html';
+        });
+      }
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalDone) modalDone.addEventListener('click', closeModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>

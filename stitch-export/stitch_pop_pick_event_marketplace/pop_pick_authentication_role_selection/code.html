@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up &amp; Role Selection | POP &amp; PICK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'off-white': '#F7F7F5',
+            'white': '#FFFFFF',
+            'mist': '#E8E9E5',
+            'mist-soft': '#F0F1EE',
+            'graphite': '#222724',
+            'graphite-muted': '#59605B',
+            'forest': '#587463',
+            'forest-hover': '#486051',
+            'forest-tint': '#EBF0ED',
+            'forest-ink': '#364A3E',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-sm': '40px',
+            'section-lg': '64px',
+          },
+          boxShadow: {
+            'subtle': '0 1px 2px rgba(34, 39, 36, 0.04), 0 8px 24px -12px rgba(34, 39, 36, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-off-white text-graphite font-body antialiased selection:bg-forest selection:text-white">
+
+  <div class="min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Minimal Top Header -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 border-b border-mist">
+      <nav aria-label="Authentication Header" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Left: POP & PICK Logo + Back to Events -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest rounded-sm py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-forest text-white">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            </span>
+            <span class="font-display text-title-lg tracking-tight text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+          </a>
+          <span class="hidden sm:inline-block h-5 w-px bg-mist shrink-0" aria-hidden="true"></span>
+          <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-md text-graphite-muted hover:text-forest-ink transition-colors truncate" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Events</span>
+          </a>
+        </div>
+
+        <!-- Right: Theme Toggle + Helper Text -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist bg-white text-graphite-muted hover:text-graphite hover:border-forest transition-colors">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <button type="button" data-modal-title="Pickup &amp; Account Help" data-modal-desc="Need help accessing an existing Express QR Pickup Pass or verifying your Vendor KYC? Contact support@popandpick.in or visit the venue help desk." class="font-label text-label-md text-graphite-muted hover:text-forest-ink transition-colors" data-design-text-token="label-md">
+            Need pickup help?
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 2. Centered Two-Column Auth & Role Card Container -->
+    <main class="flex-1 flex items-center py-gutter-xl md:py-section-sm px-gutter-md md:px-gutter-xl">
+      <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Left Column (45% -> 5/12): Editorial Brand & Live Event Context Panel -->
+        <section aria-label="About POP &amp; PICK Accounts" class="lg:col-span-5 bg-off-white border border-mist rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-lg">
+            <!-- Event Photography with Live Pill -->
+            <div class="relative h-56 sm:h-64 rounded-lg overflow-hidden border border-mist">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6CWS15CyI-IwyWx89WH-EIDNII-Kql30P14H6JRA_kXC40hBuh6JXBmZoK-YY3jscKqcB0lGQhbUO6CK2mi0kQsWy6sWq6uGCU6zD0yZwN8991QkP7Qui0qFANecpKR9G-iWp1Mj3tjAJEWWsmBBFqZox0ww2ja8INSv1sMOeXW72qCq6648vA7brKcUAB-PST_wIZ1Ty9_Tz4tqxYQZZgUXCFbp6CYMoBHT_k0MaG_xi-_bGwPJU_xVws1YuMAk" alt="Attendee collecting a pre-paid order at a POP &amp; PICK vendor stall" class="w-full h-full object-cover">
+              <div class="absolute top-gutter-md left-gutter-md">
+                <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-white/95 border border-mist font-label text-label-sm text-forest-ink uppercase tracking-wider" data-design-text-token="label-sm">
+                  <span class="w-2 h-2 rounded-full bg-forest" aria-hidden="true"></span>
+                  LIVE IN MUMBAI, DELHI &amp; BANGALORE
+                </span>
+              </div>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-graphite text-balance" data-design-text-token="display-lg">
+              One account for every pop-up marketplace.
+            </h1>
+
+            <!-- 3 Concise Value Bullets -->
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-forest-tint text-forest-ink shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </span>
+                <p class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md">
+                  <strong class="font-semibold text-graphite">Attendees:</strong> Pre-order ahead or scan stall QRs for express pickup.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-forest-tint text-forest-ink shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </span>
+                <p class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md">
+                  <strong class="font-semibold text-graphite">Stall Vendors:</strong> Launch a digital booth with real-time stock sync.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-forest-tint text-forest-ink shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </span>
+                <p class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md">
+                  <strong class="font-semibold text-graphite">Organizers:</strong> Manage vendor applications, stall maps &amp; settlements.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <p class="font-mono text-mono-sm text-graphite-muted pt-gutter-md border-t border-mist" data-design-text-token="mono-sm">
+            Razorpay KYC &amp; Express QR Pickup Ready
+          </p>
+        </section>
+
+        <!-- Right Column (55% -> 7/12): Interactive Login / Sign Up & Role Selector Card -->
+        <section aria-label="Sign Up or Sign In Form" class="lg:col-span-7 bg-white border border-mist rounded-xl p-gutter-lg md:p-gutter-xl shadow-subtle flex flex-col gap-gutter-lg">
+          <!-- Segmented Auth Mode Tabs -->
+          <div class="flex items-center gap-gutter-xl border-b border-mist">
+            <button type="button" data-auth-mode="signup" class="auth-mode-tab pb-gutter-md border-b-2 border-forest font-title text-title-lg text-graphite transition-colors" data-design-text-token="title-lg">
+              Create Account
+            </button>
+            <button type="button" data-auth-mode="signin" class="auth-mode-tab pb-gutter-md border-b-2 border-transparent font-title text-title-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="title-lg">
+              Sign In
+            </button>
+          </div>
+
+          <!-- Step 1: Choose Your Role -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-wider text-graphite-muted" data-design-text-token="label-sm">
+              Step 1: Choose Your Role
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <!-- Role 1: Attendee (Selected) -->
+              <button type="button" data-role="Attendee" aria-pressed="true" class="role-card text-left p-gutter-md rounded-xl border-2 border-forest bg-forest-tint/60 flex flex-col gap-gutter-xs transition-colors">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-forest text-white">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                </span>
+                <span class="font-title text-title-md text-graphite mt-1" data-design-text-token="title-md">Attendee</span>
+                <span class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Discover events &amp; order</span>
+              </button>
+
+              <!-- Role 2: Stall Vendor -->
+              <button type="button" data-role="Stall Vendor" aria-pressed="false" class="role-card text-left p-gutter-md rounded-xl border border-mist bg-white hover:border-forest flex flex-col gap-gutter-xs transition-colors">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-mist-soft text-graphite">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+                </span>
+                <span class="font-title text-title-md text-graphite mt-1" data-design-text-token="title-md">Stall Vendor</span>
+                <span class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Run a digital booth</span>
+              </button>
+
+              <!-- Role 3: Organizer -->
+              <button type="button" data-role="Organizer" aria-pressed="false" class="role-card text-left p-gutter-md rounded-xl border border-mist bg-white hover:border-forest flex flex-col gap-gutter-xs transition-colors">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-mist-soft text-graphite">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+                </span>
+                <span class="font-title text-title-md text-graphite mt-1" data-design-text-token="title-md">Organizer</span>
+                <span class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Host &amp; manage events</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Clean Form Inputs -->
+          <form id="auth-form" class="flex flex-col gap-gutter-md">
+            <div class="signup-only-field flex flex-col gap-1.5">
+              <label for="full-name" class="font-label text-label-md text-graphite" data-design-text-token="label-md">Full Name</label>
+              <input id="full-name" type="text" placeholder="Rohan Sharma" class="h-11 px-gutter-md rounded-lg bg-off-white border border-mist font-body text-body-md text-graphite placeholder:text-graphite-muted focus:bg-white focus:border-forest focus:ring-0">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="email-address" class="font-label text-label-md text-graphite" data-design-text-token="label-md">Email Address</label>
+                <input id="email-address" type="email" placeholder="rohan@example.com" class="h-11 px-gutter-md rounded-lg bg-off-white border border-mist font-body text-body-md text-graphite placeholder:text-graphite-muted focus:bg-white focus:border-forest focus:ring-0">
+              </div>
+
+              <div class="signup-only-field flex flex-col gap-1.5">
+                <label for="mobile-number" class="font-label text-label-md text-graphite" data-design-text-token="label-md">Mobile Number</label>
+                <input id="mobile-number" type="tel" placeholder="+91 98765 43210" class="h-11 px-gutter-md rounded-lg bg-off-white border border-mist font-body text-body-md text-graphite placeholder:text-graphite-muted focus:bg-white focus:border-forest focus:ring-0">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label for="password-input" class="font-label text-label-md text-graphite" data-design-text-token="label-md">Password</label>
+                <span class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Min. 8 characters</span>
+              </div>
+              <div class="relative">
+                <input id="password-input" type="password" placeholder="••••••••••••" class="w-full h-11 pl-gutter-md pr-11 rounded-lg bg-off-white border border-mist font-body text-body-md text-graphite placeholder:text-graphite-muted focus:bg-white focus:border-forest focus:ring-0">
+                <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute inset-y-0 right-0 px-gutter-md inline-flex items-center text-graphite-muted hover:text-graphite">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <button id="auth-submit-btn" type="submit" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs w-full h-12 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors">
+              <span id="auth-submit-label" data-design-text-token="label-lg">Continue as Attendee</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-gutter-sm">
+            <span class="flex-1 h-px bg-mist" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-graphite-muted uppercase tracking-wider" data-design-text-token="label-sm">OR CONTINUE WITH</span>
+            <span class="flex-1 h-px bg-mist" aria-hidden="true"></span>
+          </div>
+
+          <!-- Outlined Google Button -->
+          <button type="button" data-modal-title="Continue with Google" data-modal-desc="Authenticates your POP &amp; PICK account using Google OAuth and links your selected role." class="inline-flex items-center justify-center gap-gutter-sm w-full h-11 rounded-full bg-white border border-mist text-graphite font-label text-label-lg hover:border-graphite transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#222724" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"></path>
+            </svg>
+            <span data-design-text-token="label-lg">Continue with Google</span>
+          </button>
+
+          <!-- Subtle Bottom Admin Portal Link -->
+          <div class="pt-gutter-sm border-t border-mist text-center">
+            <a href="../admin-portal-minimal/PopAndPickAdminPortal.html" class="inline-block font-body text-body-sm text-graphite-muted hover:text-forest-ink transition-colors" data-design-text-token="body-sm">
+              Platform Operations? <span class="font-semibold text-graphite underline underline-offset-4">Sign in to Admin Oversight Portal →</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- 3. Minimal Footer (Consistent with Homepage) -->
+    <footer class="px-gutter-md md:px-gutter-xl py-gutter-xl border-t border-mist bg-white">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="inline-flex items-center gap-gutter-sm self-start">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-forest text-white">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+              </span>
+              <span class="font-display text-title-lg text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+            </a>
+            <p class="font-body text-body-sm text-graphite-muted max-w-sm" data-design-text-token="body-sm">
+              An event-centred marketplace connecting physical pop-up stalls with digital ordering and express venue pickup.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Explore</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#live-events" class="hover:text-graphite" data-design-text-token="body-sm">Live Events</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#categories" class="hover:text-graphite" data-design-text-token="body-sm">Categories</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#how-it-works" class="hover:text-graphite" data-design-text-token="body-sm">How It Works</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Partners &amp; Support</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="hover:text-graphite" data-design-text-token="body-sm">For Organizers</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="hover:text-graphite" data-design-text-token="body-sm">For Stall Vendors</a></li>
+              <li><a href="#help" class="hover:text-graphite" data-design-text-token="body-sm">Pickup Support</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Legal</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="#privacy" class="hover:text-graphite" data-design-text-token="body-sm">Privacy Policy</a></li>
+              <li><a href="#terms" class="hover:text-graphite" data-design-text-token="body-sm">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-mist flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">© 2026 POP &amp; PICK. All rights reserved.</p>
+          <p class="font-mono text-mono-sm text-graphite-muted" data-design-text-token="mono-sm">Event-First Marketplace</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Info Modal -->
+  <div id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md">
+    <div id="info-modal-backdrop" class="fixed inset-0 bg-graphite/45"></div>
+    <div class="relative z-10 w-full max-w-md bg-white border border-mist rounded-xl p-gutter-xl shadow-subtle flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-forest-ink" data-design-text-token="label-sm">POP &amp; PICK Account</span>
+          <h3 id="info-modal-title" class="font-title text-title-lg text-graphite mt-gutter-xs" data-design-text-token="title-lg">Welcome</h3>
+        </div>
+        <button id="info-modal-close" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-mist text-graphite hover:border-forest">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="info-modal-desc" class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md"></p>
+      <button id="info-modal-done" type="button" class="inline-flex items-center justify-center w-full h-11 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover">
+        <span data-design-text-token="label-lg">Got It</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Theme Toggle Icon
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = themeBtn.getAttribute('aria-pressed') === 'true';
+          themeBtn.setAttribute('aria-pressed', String(!isDark));
+          themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+        });
+      }
+
+      // Auth Mode Tabs (Create Account vs Sign In)
+      var authMode = 'signup';
+      var selectedRole = 'Attendee';
+      var modeTabs = document.querySelectorAll('.auth-mode-tab');
+      var signupOnlyFields = document.querySelectorAll('.signup-only-field');
+      var submitLabel = document.getElementById('auth-submit-label');
+
+      function updateSubmitText() {
+        if (!submitLabel) return;
+        submitLabel.textContent = (authMode === 'signup' ? 'Continue as ' : 'Sign In as ') + selectedRole;
+      }
+
+      modeTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          authMode = tab.getAttribute('data-auth-mode') || 'signup';
+          modeTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('border-forest', active);
+            t.classList.toggle('text-graphite', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-graphite-muted', !active);
+          });
+          signupOnlyFields.forEach(function (el) {
+            el.classList.toggle('hidden', authMode === 'signin');
+          });
+          updateSubmitText();
+        });
+      });
+
+      // Role Selector Cards
+      var roleCards = document.querySelectorAll('.role-card');
+      roleCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedRole = card.getAttribute('data-role') || 'Attendee';
+          roleCards.forEach(function (c) {
+            var active = c === card;
+            c.setAttribute('aria-pressed', String(active));
+            c.classList.toggle('border-2', active);
+            c.classList.toggle('border-forest', active);
+            c.classList.toggle('bg-forest-tint/60', active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-mist', !active);
+            c.classList.toggle('bg-white', !active);
+            var iconBox = c.querySelector('span');
+            if (iconBox) {
+              iconBox.classList.toggle('bg-forest', active);
+              iconBox.classList.toggle('text-white', active);
+              iconBox.classList.toggle('bg-mist-soft', !active);
+              iconBox.classList.toggle('text-graphite', !active);
+            }
+          });
+          updateSubmitText();
+        });
+      });
+
+      // Password Visibility Toggle
+      var passInput = document.getElementById('password-input');
+      var passBtn = document.getElementById('toggle-password-btn');
+      var passIcon = document.getElementById('toggle-password-icon');
+      if (passBtn && passInput && passIcon) {
+        passBtn.addEventListener('click', function () {
+          var isHidden = passInput.type === 'password';
+          passInput.type = isHidden ? 'text' : 'password';
+          passIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      // Modal
+      var modal = document.getElementById('info-modal');
+      var modalTitle = document.getElementById('info-modal-title');
+      var modalDesc = document.getElementById('info-modal-desc');
+      var modalClose = document.getElementById('info-modal-close');
+      var modalDone = document.getElementById('info-modal-done');
+      var modalBackdrop = document.getElementById('info-modal-backdrop');
+
+      function openModal(title, desc) {
+        if (!modal) return;
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalDesc) modalDesc.textContent = desc || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-modal-title]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(
+            btn.getAttribute('data-modal-title') || 'POP & PICK',
+            btn.getAttribute('data-modal-desc') || ''
+          );
+        });
+      });
+
+      var authForm = document.getElementById('auth-form');
+      if (authForm) {
+        authForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (selectedRole === 'Stall Vendor') {
+            window.location.href = '../vendor-dashboard-minimal/PopAndPickVendorDashboard.html';
+          } else if (selectedRole === 'Organizer') {
+            window.location.href = '../organizer-hub-minimal/PopAndPickOrganizerHub.html';
+          } else {
+            window.location.href = '../homepage-minimal/PopAndPickMinimalHomepage.html';
+          }
+        });
+      }
+
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalDone) modalDone.addEventListener('click', closeModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>

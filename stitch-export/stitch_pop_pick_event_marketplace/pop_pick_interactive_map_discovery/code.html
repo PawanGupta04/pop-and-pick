@@ -1,0 +1,672 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Events on Map — Mumbai | POP &amp; PICK</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'off-white': '#F7F7F5',
+            'white': '#FFFFFF',
+            'mist': '#E8E9E5',
+            'mist-soft': '#F0F1EE',
+            'graphite': '#222724',
+            'graphite-muted': '#59605B',
+            'forest': '#587463',
+            'forest-hover': '#486051',
+            'forest-tint': '#EBF0ED',
+            'forest-ink': '#364A3E',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'display-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-sm': '36px',
+            'section-lg': '64px',
+          },
+          boxShadow: {
+            'subtle': '0 1px 2px rgba(34, 39, 36, 0.04), 0 8px 24px -12px rgba(34, 39, 36, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-off-white text-graphite font-body antialiased selection:bg-forest selection:text-white">
+
+  <div class="min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Navigation Bar (Consistent with Homepage) -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 border-b border-mist">
+      <nav aria-label="Primary Navigation" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Brand Wordmark + Back to Home -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest rounded-sm py-gutter-xs">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-forest text-white">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+            </span>
+            <span class="font-display text-title-lg tracking-tight text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+          </a>
+          <span class="hidden sm:inline-block h-5 w-px bg-mist shrink-0" aria-hidden="true"></span>
+          <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-md text-graphite-muted hover:text-forest-ink transition-colors truncate" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span>Back to Home</span>
+          </a>
+        </div>
+
+        <!-- Center Navigation Links (Events active underline) -->
+        <ul class="hidden xl:flex items-center gap-gutter-lg h-full">
+          <li class="h-full flex items-center">
+            <a href="#map-discovery" aria-current="page" class="h-full inline-flex items-center border-b-2 border-forest font-label text-label-lg text-graphite" data-design-text-token="label-lg">
+              Events
+            </a>
+          </li>
+          <li class="h-full flex items-center">
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#categories" class="h-full inline-flex items-center border-b-2 border-transparent font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">
+              Categories
+            </a>
+          </li>
+          <li class="h-full flex items-center">
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#how-it-works" class="h-full inline-flex items-center border-b-2 border-transparent font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">
+              How It Works
+            </a>
+          </li>
+          <li class="h-full flex items-center">
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="h-full inline-flex items-center border-b-2 border-transparent font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">
+              Organizers &amp; Vendors
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right: Theme Toggle, Login, Sign Up -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist bg-white text-graphite-muted hover:text-graphite hover:border-forest transition-colors">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="hidden md:inline-flex items-center justify-center px-gutter-md h-10 rounded-full font-label text-label-lg text-graphite hover:bg-mist-soft transition-colors" data-design-text-token="label-lg">
+            Login
+          </a>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="hidden sm:inline-flex items-center justify-center px-gutter-lg h-10 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors" data-design-text-token="label-lg">
+            Sign Up
+          </a>
+          <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist bg-white text-graphite hover:border-forest transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="fixed inset-0 z-50 hidden">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-graphite/40"></div>
+      <aside class="fixed top-0 right-0 min-h-[1024px] w-80 max-w-full bg-white border-l border-mist p-gutter-lg flex flex-col justify-between z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-title-lg text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+            <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist text-graphite hover:border-forest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Mobile links" class="flex flex-col gap-gutter-xs">
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md bg-forest-tint font-label text-label-lg text-forest-ink" data-design-text-token="label-lg">← Back to Home</a>
+            <a href="#map-discovery" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite" data-design-text-token="label-lg">Events</a>
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#categories" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">Categories</a>
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html#how-it-works" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">How It Works</a>
+          </nav>
+        </div>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-mist">
+          <a href="../auth-minimal/PopAndPickAuth.html" class="mobile-nav-link inline-flex items-center justify-center w-full h-11 rounded-full border border-mist font-label text-label-lg text-graphite" data-design-text-token="label-lg">Login</a>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="mobile-nav-link inline-flex items-center justify-center w-full h-11 rounded-full bg-forest text-white font-label text-label-lg" data-design-text-token="label-lg">Sign Up</a>
+        </div>
+      </aside>
+    </div>
+
+    <main id="map-discovery" class="flex-1 flex flex-col gap-gutter-lg py-gutter-lg md:py-gutter-xl">
+
+      <!-- 2. Location & Distance Filter Bar -->
+      <section aria-label="Location and Distance Filters" class="px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto bg-white border border-mist rounded-xl p-gutter-md shadow-subtle flex flex-col xl:flex-row xl:items-center justify-between gap-gutter-md">
+          <!-- Left: Current Location Pill -->
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md h-10 rounded-full bg-off-white border border-mist self-start xl:self-auto shrink-0">
+            <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">my_location</span>
+            <span class="font-label text-label-md text-graphite" data-design-text-token="label-md">Current Location: Mumbai, MH</span>
+            <button type="button" data-modal-title="Change Discovery Location" data-modal-desc="Enter a city, neighborhood, or landmark (e.g., Bandra West, BKC, Lower Parel) to update nearby events and distance pins." class="font-label text-label-md text-forest-ink hover:underline ml-1" data-design-text-token="label-md">
+              Change
+            </button>
+          </div>
+
+          <!-- Center: Distance Radius Pills + Dropdowns -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div role="group" aria-label="Distance Radius" class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-radius="5" class="radius-pill px-gutter-md h-9 rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-sm transition-colors" data-design-text-token="label-sm">5 km</button>
+              <button type="button" data-radius="10" class="radius-pill px-gutter-md h-9 rounded-full bg-forest text-white font-label text-label-sm transition-colors" data-design-text-token="label-sm">10 km</button>
+              <button type="button" data-radius="25" class="radius-pill px-gutter-md h-9 rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-sm transition-colors" data-design-text-token="label-sm">25 km</button>
+              <button type="button" data-radius="50" class="radius-pill px-gutter-md h-9 rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-sm transition-colors" data-design-text-token="label-sm">50 km</button>
+            </div>
+
+            <label for="map-cat-select" class="sr-only">Category</label>
+            <select id="map-cat-select" class="h-9 pl-gutter-md pr-gutter-lg rounded-full bg-white border border-mist font-label text-label-sm text-graphite focus:border-forest focus:ring-0">
+              <option value="all">All Categories</option>
+              <option value="concerts">Concerts</option>
+              <option value="food">Food Festivals</option>
+              <option value="flea">Flea Markets</option>
+            </select>
+
+            <label for="map-status-select" class="sr-only">Status</label>
+            <select id="map-status-select" class="h-9 pl-gutter-md pr-gutter-lg rounded-full bg-white border border-mist font-label text-label-sm text-graphite focus:border-forest focus:ring-0">
+              <option value="all">Live &amp; Upcoming</option>
+              <option value="live">Live Now Only</option>
+              <option value="upcoming">Upcoming</option>
+            </select>
+          </div>
+
+          <!-- Right: Segmented View Switcher -->
+          <div role="group" aria-label="View Mode" class="inline-flex p-1 rounded-full bg-off-white border border-mist self-start xl:self-auto shrink-0">
+            <button type="button" data-view-mode="split" class="view-mode-btn px-gutter-md h-8 rounded-full bg-white border border-mist font-label text-label-sm text-graphite shadow-sm transition-colors" data-design-text-token="label-sm">
+              Split Map + List
+            </button>
+            <button type="button" data-view-mode="list" class="view-mode-btn px-gutter-md h-8 rounded-full font-label text-label-sm text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-sm">
+              List Only
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Split-Screen Discovery Workspace (45% List / 55% Interactive Map) -->
+      <section aria-label="Nearby Events List and Map" class="px-gutter-md md:px-gutter-xl">
+        <div id="split-workspace" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column (5/12 ~ 42-45%): Nearby Events List -->
+          <div id="events-list-col" class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-graphite" data-design-text-token="headline-lg">
+                Nearby Events
+              </h1>
+              <span id="radius-summary" class="font-mono text-mono-sm text-graphite-muted tabular-nums" data-design-text-token="mono-sm">
+                4 events within 10 km
+              </span>
+            </div>
+
+            <!-- 3 Stacked Compact Event Cards -->
+            <div class="flex flex-col gap-gutter-md">
+
+              <!-- Card 1: Karan Aujla Live — Mumbai (Selected / Active) -->
+              <article data-event-id="karan-aujla" data-title="Karan Aujla Live — Mumbai" data-venue="MMRDA Grounds • Avg. wait 3 mins" data-badge="• LIVE NOW • 2.4 km" data-thumb="../../images/event_karan_aujla.jpg" class="map-event-card cursor-pointer bg-white border-2 border-forest rounded-xl p-gutter-lg shadow-subtle flex flex-col gap-gutter-md transition-colors">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-forest text-white font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true"></span>
+                    LIVE NOW
+                  </span>
+                  <span class="px-gutter-sm py-1 rounded-full bg-mist-soft font-mono text-mono-sm text-graphite tabular-nums" data-design-text-token="mono-sm">2.4 km away</span>
+                  <span class="px-gutter-sm py-1 rounded-full bg-forest-tint font-label text-label-sm text-forest-ink tabular-nums" data-design-text-token="label-sm">48 Digital Booths</span>
+                </div>
+
+                <div>
+                  <h2 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Karan Aujla Live — Mumbai</h2>
+                  <p class="font-body text-body-sm text-graphite-muted mt-1 inline-flex items-center gap-1" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">location_on</span>
+                    MMRDA Grounds, BKC
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-mist">
+                  <button type="button" data-modal-title="Directions — MMRDA Grounds, BKC" data-modal-desc="2.4 km from your location (approx. 9 mins). Gate 2 pedestrian lane connects directly to Zone B &amp; Zone C stalls." class="inline-flex items-center justify-center gap-1 px-gutter-md h-9 rounded-full border border-mist text-graphite font-label text-label-sm hover:border-graphite transition-colors">
+                    <span>Get Directions</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                  </button>
+                  <a href="../event-details-minimal/PopAndPickEventDetails.html" class="card-primary-cta inline-flex items-center justify-center gap-1 px-gutter-lg h-9 rounded-full bg-forest text-white font-label text-label-sm hover:bg-forest-hover transition-colors">
+                    <span>Explore Stalls</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Card 2: Bandra Artisanal Night Market -->
+              <article data-event-id="bandra-night" data-title="Bandra Artisanal Night Market" data-venue="Carter Road Promenade • Avg. wait 4 mins" data-badge="• LIVE NOW • 4.8 km" data-thumb="../../images/event_flea_market.jpg" class="map-event-card cursor-pointer bg-white border border-mist rounded-xl p-gutter-lg shadow-subtle flex flex-col gap-gutter-md hover:border-forest transition-colors">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-forest text-white font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true"></span>
+                    LIVE NOW
+                  </span>
+                  <span class="px-gutter-sm py-1 rounded-full bg-mist-soft font-mono text-mono-sm text-graphite tabular-nums" data-design-text-token="mono-sm">4.8 km away</span>
+                  <span class="px-gutter-sm py-1 rounded-full bg-forest-tint font-label text-label-sm text-forest-ink tabular-nums" data-design-text-token="label-sm">26 Digital Booths</span>
+                </div>
+
+                <div>
+                  <h2 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Bandra Artisanal Night Market</h2>
+                  <p class="font-body text-body-sm text-graphite-muted mt-1 inline-flex items-center gap-1" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">location_on</span>
+                    Carter Road Promenade, Mumbai
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-mist">
+                  <button type="button" data-modal-title="Directions — Carter Road Promenade" data-modal-desc="4.8 km west toward Bandra West seafront. 26 indie craft, vinyl, and street food stalls open until 11:00 PM." class="inline-flex items-center justify-center gap-1 px-gutter-md h-9 rounded-full border border-mist text-graphite font-label text-label-sm hover:border-graphite transition-colors">
+                    <span>Get Directions</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                  </button>
+                  <a href="../event-details-minimal/PopAndPickEventDetails.html" class="card-primary-cta inline-flex items-center justify-center gap-1 px-gutter-lg h-9 rounded-full border border-mist bg-white text-graphite font-label text-label-sm hover:border-forest hover:text-forest-ink transition-colors">
+                    <span>Explore Stalls</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Card 3: Jio World Winter Food Carnival -->
+              <article data-event-id="jio-winter" data-title="Jio World Winter Food Carnival" data-venue="BKC Pavilion • Pre-order open" data-badge="UPCOMING • Dec 21 • 7.5 km" data-thumb="../../images/event_food_carnival.jpg" class="map-event-card cursor-pointer bg-white border border-mist rounded-xl p-gutter-lg shadow-subtle flex flex-col gap-gutter-md hover:border-forest transition-colors">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-gutter-sm py-1 rounded-full bg-mist-soft border border-mist font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">
+                    UPCOMING • Dec 21
+                  </span>
+                  <span class="px-gutter-sm py-1 rounded-full bg-mist-soft font-mono text-mono-sm text-graphite tabular-nums" data-design-text-token="mono-sm">7.5 km away</span>
+                  <span class="px-gutter-sm py-1 rounded-full bg-forest-tint font-label text-label-sm text-forest-ink tabular-nums" data-design-text-token="label-sm">40 Digital Booths</span>
+                </div>
+
+                <div>
+                  <h2 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Jio World Winter Food Carnival</h2>
+                  <p class="font-body text-body-sm text-graphite-muted mt-1 inline-flex items-center gap-1" data-design-text-token="body-sm">
+                    <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">location_on</span>
+                    BKC Pavilion, Mumbai
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-mist">
+                  <button type="button" data-modal-title="Directions — BKC Pavilion, Mumbai" data-modal-desc="7.5 km from your location. Gates open Dec 21 at 4:00 PM with 40 gourmet food and dessert booths." class="inline-flex items-center justify-center gap-1 px-gutter-md h-9 rounded-full border border-mist text-graphite font-label text-label-sm hover:border-graphite transition-colors">
+                    <span>Get Directions</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">north_east</span>
+                  </button>
+                  <a href="../event-details-minimal/PopAndPickEventDetails.html" class="card-primary-cta inline-flex items-center justify-center gap-1 px-gutter-lg h-9 rounded-full border border-mist bg-white text-graphite font-label text-label-sm hover:border-forest hover:text-forest-ink transition-colors">
+                    <span>Preview Booths</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Right Column (7/12 ~ 55-58%): Interactive Light-Mode Google Map Canvas -->
+          <div id="map-canvas-col" class="lg:col-span-7 lg:sticky lg:top-24">
+            <div class="relative w-full h-[540px] md:h-[620px] rounded-xl border border-mist bg-off-white overflow-hidden shadow-subtle">
+              <!-- Desaturated Editorial Light-Grey Street Map of Mumbai (BKC & Bandra) -->
+              <svg id="editorial-map-svg" class="w-full h-full" viewBox="0 0 800 620" fill="none" preserveAspectRatio="xMidYMid slice" aria-label="Interactive street map of BKC and Bandra Mumbai">
+                <!-- Base land & subtle sea edge -->
+                <rect width="800" height="620" fill="#F2F3EF"></rect>
+                <path d="M0 0H120C105 140 92 270 112 420C125 510 100 570 72 620H0V0Z" fill="#E6EAE7"></path>
+                <!-- Mithi River / Mahim Creek curve -->
+                <path d="M110 430C210 410 310 465 440 445C565 425 680 390 800 410V448C680 430 565 462 440 482C310 502 205 448 112 465Z" fill="#E3E8E5"></path>
+                <!-- Arterial Roads & BKC Grid -->
+                <path d="M140 0L240 620M390 0L460 620M620 0L580 620" stroke="#E2E4DF" stroke-width="8"></path>
+                <path d="M100 170H800M115 310H800M120 530H800" stroke="#E2E4DF" stroke-width="6"></path>
+                <path d="M210 110H680M230 240H650M340 170V380M510 110V360M690 140V400" stroke="#FFFFFF" stroke-width="3"></path>
+                <path d="M135 90L380 260L680 180" stroke="#FFFFFF" stroke-width="4"></path>
+
+                <!-- Subtle 10 km Discovery Radius Ring -->
+                <circle cx="385" cy="295" r="195" fill="#587463" fill-opacity="0.05" stroke="#587463" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 6"></circle>
+
+                <!-- District Labels -->
+                <text x="175" y="210" fill="#767D78" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">BANDRA WEST</text>
+                <text x="470" y="220" fill="#767D78" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">BANDRA-KURLA COMPLEX</text>
+                <text x="132" y="340" fill="#767D78" font-family="Inter, sans-serif" font-size="11" font-weight="500">Carter Road</text>
+              </svg>
+
+              <!-- "You" Location Dot -->
+              <div class="absolute left-[46%] top-[46%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none">
+                <span class="w-4 h-4 rounded-full bg-graphite border-2 border-white shadow-sm"></span>
+                <span class="mt-1 px-2 py-0.5 rounded-full bg-white/95 border border-mist font-mono text-mono-sm text-graphite shadow-sm">You</span>
+              </div>
+
+              <!-- Map Pin 1: MMRDA Grounds (Active: 48 Stalls) -->
+              <button type="button" data-pin-id="karan-aujla" class="map-pin absolute left-[60%] top-[38%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest text-white font-label text-label-sm shadow-subtle border border-white transition-transform hover:scale-105">
+                <span class="w-2 h-2 rounded-full bg-white" aria-hidden="true"></span>
+                <span>48 Stalls</span>
+              </button>
+
+              <!-- Map Pin 2: Carter Road Promenade (26 Stalls) -->
+              <button type="button" data-pin-id="bandra-night" class="map-pin absolute left-[24%] top-[53%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-graphite font-label text-label-sm shadow-subtle border border-mist hover:border-forest transition-transform hover:scale-105">
+                <span>26 Stalls</span>
+              </button>
+
+              <!-- Map Pin 3: BKC Pavilion (40 Stalls) -->
+              <button type="button" data-pin-id="jio-winter" class="map-pin absolute left-[72%] top-[58%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-graphite font-label text-label-sm shadow-subtle border border-mist hover:border-forest transition-transform hover:scale-105">
+                <span>40 Stalls</span>
+              </button>
+
+              <!-- Floating Selected Event Preview Card (Bottom-Left) -->
+              <div class="absolute bottom-gutter-md left-gutter-md right-14 sm:right-auto sm:w-[400px] bg-white border border-mist rounded-xl p-gutter-sm sm:p-gutter-md shadow-subtle flex items-center gap-gutter-sm sm:gap-gutter-md">
+                <img id="preview-thumb" src="https://lh3.googleusercontent.com/aida/ALJJyrB1ARu1aCz7D-7UXG0a8w-9n2rXEfwXOcNbnQZfZIPjNcG54590-SFVtapNorREo8yjY0A1Agfas0tcBXmH5zXNM868PYfVZBgrNeYquLgnEaC_9ONgAp_t11xTg8gFxZzagfD-RC6xI-j6b7LkcAYFCVzhou81dvpmuNmiP9JDttkjA-dVu-TjxFbyCxhMEA_5eC0jPChSTa6UsOjqEEn6lBUPlJtJ7WSyjrbRQ3m_7JaquKUb1hR0f8lc" alt="Selected event preview" class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-cover shrink-0 border border-mist">
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <span id="preview-badge" class="font-mono text-mono-sm text-forest-ink truncate" data-design-text-token="mono-sm">• LIVE NOW • 2.4 km</span>
+                  <h3 id="preview-title" class="font-title text-title-md text-graphite truncate" data-design-text-token="title-md">Karan Aujla Live — Mumbai</h3>
+                  <p id="preview-venue" class="font-body text-body-sm text-graphite-muted truncate" data-design-text-token="body-sm">MMRDA Grounds • Avg. wait 3 mins</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                    <button type="button" data-modal-title="Directions to Selected Venue" data-modal-desc="Opens turn-by-turn navigation to the selected POP &amp; PICK event venue." class="font-label text-label-sm text-graphite hover:text-forest-ink underline underline-offset-4 whitespace-nowrap shrink-0">
+                      Directions ↗
+                    </button>
+                    <a href="../event-details-minimal/PopAndPickEventDetails.html" class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-forest text-white font-label text-label-sm hover:bg-forest-hover transition-colors whitespace-nowrap shrink-0">
+                      Open Event →
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom-Right Map Zoom & Recenter Controls -->
+              <div class="absolute bottom-gutter-md right-gutter-md flex flex-col gap-1.5">
+                <button type="button" id="zoom-in-btn" aria-label="Zoom in map" class="w-9 h-9 rounded-lg bg-white border border-mist text-graphite hover:border-forest flex items-center justify-center shadow-sm font-title text-title-md">+</button>
+                <button type="button" id="zoom-out-btn" aria-label="Zoom out map" class="w-9 h-9 rounded-lg bg-white border border-mist text-graphite hover:border-forest flex items-center justify-center shadow-sm font-title text-title-md">−</button>
+                <button type="button" id="recenter-btn" aria-label="Recenter GPS on map" class="w-9 h-9 rounded-lg bg-white border border-mist text-forest hover:border-forest flex items-center justify-center shadow-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">my_location</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 4. Minimal Footer (Consistent with Homepage) -->
+    <footer class="px-gutter-md md:px-gutter-xl py-gutter-xl border-t border-mist bg-white">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <a href="../homepage-minimal/PopAndPickMinimalHomepage.html" class="inline-flex items-center gap-gutter-sm self-start">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-forest text-white">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+              </span>
+              <span class="font-display text-title-lg text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+            </a>
+            <p class="font-body text-body-sm text-graphite-muted max-w-sm" data-design-text-token="body-sm">
+              An event-centred marketplace connecting physical pop-up stalls with digital ordering and express venue pickup.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Explore</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#live-events" class="hover:text-graphite" data-design-text-token="body-sm">Live Events</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#categories" class="hover:text-graphite" data-design-text-token="body-sm">Categories</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#how-it-works" class="hover:text-graphite" data-design-text-token="body-sm">How It Works</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Partners &amp; Support</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="hover:text-graphite" data-design-text-token="body-sm">For Organizers</a></li>
+              <li><a href="../homepage-minimal/PopAndPickMinimalHomepage.html#partners" class="hover:text-graphite" data-design-text-token="body-sm">For Stall Vendors</a></li>
+              <li><a href="#help" class="hover:text-graphite" data-design-text-token="body-sm">Pickup Support</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Legal</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="#privacy" class="hover:text-graphite" data-design-text-token="body-sm">Privacy Policy</a></li>
+              <li><a href="#terms" class="hover:text-graphite" data-design-text-token="body-sm">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-mist flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">© 2026 POP &amp; PICK. All rights reserved.</p>
+          <p class="font-mono text-mono-sm text-graphite-muted" data-design-text-token="mono-sm">Event-First Marketplace</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Info Modal -->
+  <div id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md">
+    <div id="info-modal-backdrop" class="fixed inset-0 bg-graphite/45"></div>
+    <div class="relative z-10 w-full max-w-md bg-white border border-mist rounded-xl p-gutter-xl shadow-subtle flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-forest-ink" data-design-text-token="label-sm">POP &amp; PICK Map Discovery</span>
+          <h3 id="info-modal-title" class="font-title text-title-lg text-graphite mt-gutter-xs" data-design-text-token="title-lg">Location</h3>
+        </div>
+        <button id="info-modal-close" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-mist text-graphite hover:border-forest">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="info-modal-desc" class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md"></p>
+      <button id="info-modal-done" type="button" class="inline-flex items-center justify-center w-full h-11 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover">
+        <span data-design-text-token="label-lg">Got It</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Navigation Drawer
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.add('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+      mobileLinks.forEach(function (link) { link.addEventListener('click', closeDrawer); });
+
+      // Theme Toggle Icon
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = themeBtn.getAttribute('aria-pressed') === 'true';
+          themeBtn.setAttribute('aria-pressed', String(!isDark));
+          themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+        });
+      }
+
+      // Radius Pills
+      var radiusPills = document.querySelectorAll('.radius-pill');
+      var radiusSummary = document.getElementById('radius-summary');
+      radiusPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var km = pill.getAttribute('data-radius') || '10';
+          radiusPills.forEach(function (p) {
+            var active = p === pill;
+            p.classList.toggle('bg-forest', active);
+            p.classList.toggle('text-white', active);
+            p.classList.toggle('bg-white', !active);
+            p.classList.toggle('border', !active);
+            p.classList.toggle('border-mist', !active);
+            p.classList.toggle('text-graphite', !active);
+          });
+          if (radiusSummary) {
+            var count = km === '5' ? '2' : (km === '10' ? '4' : (km === '25' ? '7' : '11'));
+            radiusSummary.textContent = count + ' events within ' + km + ' km';
+          }
+        });
+      });
+
+      // Split Map + List vs List Only
+      var viewBtns = document.querySelectorAll('.view-mode-btn');
+      var listCol = document.getElementById('events-list-col');
+      var mapCol = document.getElementById('map-canvas-col');
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-view-mode');
+          viewBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('border', active);
+            b.classList.toggle('border-mist', active);
+            b.classList.toggle('text-graphite', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-graphite-muted', !active);
+          });
+          if (mapCol && listCol) {
+            if (mode === 'list') {
+              mapCol.classList.add('hidden');
+              listCol.classList.remove('lg:col-span-5');
+              listCol.classList.add('lg:col-span-12');
+            } else {
+              mapCol.classList.remove('hidden');
+              listCol.classList.remove('lg:col-span-12');
+              listCol.classList.add('lg:col-span-5');
+            }
+          }
+        });
+      });
+
+      // Sync Selected Event Card <-> Map Pin <-> Floating Preview Card
+      var eventCards = document.querySelectorAll('.map-event-card');
+      var mapPins = document.querySelectorAll('.map-pin');
+      var previewThumb = document.getElementById('preview-thumb');
+      var previewBadge = document.getElementById('preview-badge');
+      var previewTitle = document.getElementById('preview-title');
+      var previewVenue = document.getElementById('preview-venue');
+
+      function selectEvent(eventId) {
+        var matchedCard = null;
+        eventCards.forEach(function (card) {
+          var isSelected = card.getAttribute('data-event-id') === eventId;
+          card.classList.toggle('border-2', isSelected);
+          card.classList.toggle('border-forest', isSelected);
+          card.classList.toggle('border', !isSelected);
+          card.classList.toggle('border-mist', !isSelected);
+          if (isSelected) matchedCard = card;
+        });
+
+        mapPins.forEach(function (pin) {
+          var isSelected = pin.getAttribute('data-pin-id') === eventId;
+          pin.classList.toggle('bg-forest', isSelected);
+          pin.classList.toggle('text-white', isSelected);
+          pin.classList.toggle('border-white', isSelected);
+          pin.classList.toggle('bg-white', !isSelected);
+          pin.classList.toggle('text-graphite', !isSelected);
+          pin.classList.toggle('border-mist', !isSelected);
+        });
+
+        if (matchedCard) {
+          if (previewThumb) previewThumb.src = matchedCard.getAttribute('data-thumb') || '';
+          if (previewBadge) previewBadge.textContent = matchedCard.getAttribute('data-badge') || '';
+          if (previewTitle) previewTitle.textContent = matchedCard.getAttribute('data-title') || '';
+          if (previewVenue) previewVenue.textContent = matchedCard.getAttribute('data-venue') || '';
+        }
+      }
+
+      eventCards.forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('a, button')) return;
+          selectEvent(card.getAttribute('data-event-id'));
+        });
+      });
+      mapPins.forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          selectEvent(pin.getAttribute('data-pin-id'));
+        });
+      });
+
+      // Modal
+      var modal = document.getElementById('info-modal');
+      var modalTitle = document.getElementById('info-modal-title');
+      var modalDesc = document.getElementById('info-modal-desc');
+      var modalClose = document.getElementById('info-modal-close');
+      var modalDone = document.getElementById('info-modal-done');
+      var modalBackdrop = document.getElementById('info-modal-backdrop');
+
+      function openModal(title, desc) {
+        if (!modal) return;
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalDesc) modalDesc.textContent = desc || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      document.querySelectorAll('[data-modal-title]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(
+            btn.getAttribute('data-modal-title') || 'Map Discovery',
+            btn.getAttribute('data-modal-desc') || ''
+          );
+        });
+      });
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalDone) modalDone.addEventListener('click', closeModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>

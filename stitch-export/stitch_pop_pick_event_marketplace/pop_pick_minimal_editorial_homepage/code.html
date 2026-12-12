@@ -1,0 +1,829 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POP &amp; PICK — Discover Live Events &amp; Shop Every Stall</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'off-white': '#F7F7F5',
+            'white': '#FFFFFF',
+            'mist': '#E8E9E5',
+            'mist-soft': '#F0F1EE',
+            'graphite': '#222724',
+            'graphite-muted': '#59605B',
+            'forest': '#587463',
+            'forest-hover': '#486051',
+            'forest-tint': '#EBF0ED',
+            'forest-ink': '#364A3E',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.4px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'title-lg': ['19px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section-sm': '48px',
+            'section-lg': '80px',
+          },
+          boxShadow: {
+            'subtle': '0 1px 2px rgba(34, 39, 36, 0.04), 0 8px 24px -12px rgba(34, 39, 36, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-off-white text-graphite font-body antialiased selection:bg-forest selection:text-white">
+
+  <div class="min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Simple, Elegant Navigation -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 border-b border-mist">
+      <nav aria-label="Primary Navigation" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Wordmark -->
+        <a href="#home" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest rounded-sm py-gutter-xs">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-forest text-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+          </span>
+          <span class="font-display text-title-lg tracking-tight text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="hidden lg:flex items-center gap-gutter-xl">
+          <li>
+            <a href="../map-discovery-minimal/PopAndPickMapDiscovery.html" class="font-label text-label-lg text-graphite hover:text-forest transition-colors" data-design-text-token="label-lg">Events</a>
+          </li>
+          <li>
+            <a href="#categories" class="font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">Categories</a>
+          </li>
+          <li>
+            <a href="#how-it-works" class="font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">How It Works</a>
+          </li>
+          <li>
+            <a href="#partners" class="font-label text-label-lg text-graphite-muted hover:text-graphite transition-colors" data-design-text-token="label-lg">Organizers &amp; Vendors</a>
+          </li>
+        </ul>
+
+        <!-- Auth Actions & Mobile Trigger -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle light or dark theme" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist bg-white text-graphite-muted hover:text-graphite hover:border-forest transition-colors">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="hidden md:inline-flex items-center justify-center px-gutter-md h-10 rounded-full font-label text-label-lg text-graphite hover:bg-mist-soft transition-colors" data-design-text-token="label-lg">
+            Login
+          </a>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="hidden sm:inline-flex items-center justify-center px-gutter-lg h-10 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors" data-design-text-token="label-lg">
+            Sign Up
+          </a>
+          <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist bg-white text-graphite hover:border-forest transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="fixed inset-0 z-50 hidden">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-graphite/40"></div>
+      <aside class="fixed top-0 right-0 min-h-[1024px] w-80 max-w-full bg-white border-l border-mist p-gutter-lg flex flex-col justify-between z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-title-lg text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+            <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-mist text-graphite hover:border-forest">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Mobile links" class="flex flex-col gap-gutter-xs">
+            <a href="../map-discovery-minimal/PopAndPickMapDiscovery.html" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md bg-forest-tint font-label text-label-lg text-forest-ink" data-design-text-token="label-lg">Events</a>
+            <a href="#categories" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">Categories</a>
+            <a href="#how-it-works" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">How It Works</a>
+            <a href="#partners" class="mobile-nav-link px-gutter-md py-gutter-md rounded-md font-label text-label-lg text-graphite-muted hover:bg-mist-soft" data-design-text-token="label-lg">Organizers &amp; Vendors</a>
+          </nav>
+        </div>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-mist">
+          <a href="../auth-minimal/PopAndPickAuth.html" class="mobile-nav-link inline-flex items-center justify-center w-full h-11 rounded-full border border-mist font-label text-label-lg text-graphite" data-design-text-token="label-lg">Login</a>
+          <a href="../auth-minimal/PopAndPickAuth.html" class="mobile-nav-link inline-flex items-center justify-center w-full h-11 rounded-full bg-forest text-white font-label text-label-lg" data-design-text-token="label-lg">Sign Up</a>
+        </div>
+      </aside>
+    </div>
+
+    <main id="home" class="flex-1 flex flex-col gap-section-sm md:gap-section-lg pb-section-lg">
+
+      <!-- Event-Focused Hero Section with Discovery & Search -->
+      <section class="pt-gutter-xl md:pt-section-sm px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Editorial Discovery Column -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center self-start gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-forest-tint border border-mist">
+              <span class="w-2 h-2 rounded-full bg-forest" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-forest-ink uppercase tracking-wider" data-design-text-token="label-sm">Live Event Discovery</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-graphite text-balance" data-design-text-token="display-lg">
+              Discover live events. Shop every stall from your phone.
+            </h1>
+
+            <p class="font-body text-body-lg text-graphite-muted max-w-prose text-pretty" data-design-text-token="body-lg">
+              Explore concerts, college festivals, food carnivals, and flea markets near you. Browse digital vendor booths, order online, and collect directly at the venue.
+            </p>
+
+            <!-- Event Discovery Search Bar -->
+            <form id="event-search-form" class="w-full bg-white border border-mist rounded-xl p-gutter-sm shadow-subtle flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              <div class="flex-1 flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-sm">
+                <button id="near-me-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded-lg bg-mist-soft text-graphite-muted hover:text-forest-ink hover:bg-forest-tint font-label text-label-sm transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">my_location</span>
+                  <span data-design-text-token="label-sm">Near Me</span>
+                </button>
+                <span class="h-5 w-px bg-mist shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
+                <label for="event-search-input" class="sr-only">Search events, cities, or venues</label>
+                <input id="event-search-input" type="search" placeholder="Search event, city, or venue..." class="w-full border-0 bg-transparent p-gutter-xs font-body text-body-md text-graphite placeholder:text-graphite-muted focus:ring-0">
+              </div>
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg h-11 rounded-lg bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors shrink-0">
+                <span data-design-text-token="label-lg">Find Events</span>
+              </button>
+            </form>
+
+            <!-- Quick City Filter Pills & Explore on Map -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-label text-label-sm text-graphite-muted mr-gutter-xs" data-design-text-token="label-sm">Popular cities:</span>
+                <button type="button" data-city-filter="all" class="city-pill px-gutter-md py-gutter-xs rounded-full bg-forest text-white font-label text-label-sm transition-colors" data-design-text-token="label-sm">All Cities</button>
+                <button type="button" data-city-filter="Mumbai" class="city-pill px-gutter-md py-gutter-xs rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-sm transition-colors" data-design-text-token="label-sm">Mumbai</button>
+                <button type="button" data-city-filter="Delhi" class="city-pill px-gutter-md py-gutter-xs rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-sm transition-colors" data-design-text-token="label-sm">Delhi</button>
+                <button type="button" data-city-filter="Bangalore" class="city-pill px-gutter-md py-gutter-xs rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-sm transition-colors" data-design-text-token="label-sm">Bangalore</button>
+                <button type="button" data-city-filter="Pune" class="city-pill px-gutter-md py-gutter-xs rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-sm transition-colors" data-design-text-token="label-sm">Pune</button>
+              </div>
+              <a id="explore-map-btn" href="../map-discovery-minimal/PopAndPickMapDiscovery.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-white border border-mist text-graphite hover:border-forest hover:text-forest-ink font-label text-label-sm transition-colors shrink-0">
+                <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">map</span>
+                <span data-design-text-token="label-sm">Explore on Map</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Editorial Featured Event Frame -->
+          <div class="lg:col-span-5">
+            <div class="bg-white border border-mist rounded-xl overflow-hidden shadow-subtle">
+              <div class="relative h-72 md:h-80 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1ARu1aCz7D-7UXG0a8w-9n2rXEfwXOcNbnQZfZIPjNcG54590-SFVtapNorREo8yjY0A1Agfas0tcBXmH5zXNM868PYfVZBgrNeYquLgnEaC_9ONgAp_t11xTg8gFxZzagfD-RC6xI-j6b7LkcAYFCVzhou81dvpmuNmiP9JDttkjA-dVu-TjxFbyCxhMEA_5eC0jPChSTa6UsOjqEEn6lBUPlJtJ7WSyjrbRQ3m_7JaquKUb1hR0f8lc" alt="Karan Aujla Live concert stage in Mumbai" class="w-full h-full object-cover">
+                <div class="absolute top-gutter-md left-gutter-md">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-forest text-white font-label text-label-sm uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-white" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm">LIVE NOW</span>
+                  </span>
+                </div>
+              </div>
+              <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Karan Aujla Live — Mumbai</p>
+                  <p class="font-body text-body-sm text-graphite-muted mt-gutter-xs" data-design-text-token="body-sm">MMRDA Grounds • 48 vendor stalls open</p>
+                </div>
+                <a href="../event-details-minimal/PopAndPickEventDetails.html" class="inline-flex items-center justify-center px-gutter-md h-10 rounded-full bg-forest-tint text-forest-ink font-label text-label-lg hover:bg-forest hover:text-white transition-colors shrink-0" data-design-text-token="label-lg">
+                  Explore
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Event Categories Filter Bar -->
+      <section id="categories" class="px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto border-y border-mist py-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-graphite" data-design-text-token="title-md">Browse by Event Type</h2>
+            <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">Filter live and upcoming pop-up marketplaces by category.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-cat-filter="all" class="cat-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-forest text-white font-label text-label-md transition-colors" data-design-text-token="label-md">
+              All Events
+            </button>
+            <button type="button" data-cat-filter="concerts" class="cat-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-md transition-colors" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+              Concerts
+            </button>
+            <button type="button" data-cat-filter="college" class="cat-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-md transition-colors" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+              College Festivals
+            </button>
+            <button type="button" data-cat-filter="food" class="cat-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-md transition-colors" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+              Food Festivals
+            </button>
+            <button type="button" data-cat-filter="flea" class="cat-pill inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-white border border-mist text-graphite hover:border-forest font-label text-label-md transition-colors" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_mall</span>
+              Exhibitions &amp; Flea Markets
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Events & Upcoming Featured Events -->
+      <section id="live-events" class="px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <!-- Live Event Banner Row -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="flex items-end justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-graphite" data-design-text-token="headline-lg">Live Events</h2>
+                <p class="font-body text-body-md text-graphite-muted mt-gutter-xs" data-design-text-token="body-md">Stalls are open right now. Order from your spot and collect at the counter.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+              <!-- Live Event Card 1: Sundowner Street Food & Vinyl Fest — Kolkata -->
+              <article data-city="Kolkata" data-category="food" class="event-card live-event-card group h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between hover:border-forest transition-colors">
+                <div>
+                  <div class="relative h-60 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnbwx476stSjqpapdvDVo0gKQ6u4QCVzWvx51fhfRiqH4j52msPuXTJUw0KzoTnMW1yPSVwcYh5mvYsky4F9l3SYEQhmMvSrzLbPcj6EWQJRCFDoA-JyJSYfIIQls9_KK8k1vnsUZkzMJPriyj-8RsI6BkfE-MusOGLfGcErGEvnYGKNbDzidwv6_v8dayTrIbH41MeGirtka1sYBubo0e7JxWxQ2ux8EGxyA9SX8S34GHUz3a3lVCEaSfW1NfK_o" alt="Sundowner Street Food and Vinyl Fest at Eco Park Grounds Kolkata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-gutter-md left-gutter-md">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-forest text-white font-label text-label-sm uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-white" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm">LIVE</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-mist-soft font-label text-label-sm text-graphite" data-design-text-token="label-sm">Food Festival</span>
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-forest-tint font-label text-label-sm text-forest-ink tabular-nums" data-design-text-token="label-sm">34 Digital Booths Open</span>
+                    </div>
+                    <h3 class="font-headline text-headline-md text-graphite" data-design-text-token="headline-md">Sundowner Street Food &amp; Vinyl Fest — Kolkata</h3>
+                    <div class="flex flex-wrap items-center gap-gutter-md text-graphite-muted">
+                      <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">location_on</span>
+                        Eco Park Grounds, Kolkata
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-mist flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-graphite-muted tabular-nums" data-design-text-token="mono-sm">Avg. pickup wait: 4 mins</span>
+                  <a href="../event-details-minimal/PopAndPickEventDetails.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg h-11 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors">
+                    <span data-design-text-token="label-lg">Explore Event Stalls</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+
+              <!-- Live Event Card 2: NH7 Weekender Pop-Up Market — Pune -->
+              <article data-city="Pune" data-category="concerts" class="event-card live-event-card group h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between hover:border-forest transition-colors">
+                <div>
+                  <div class="relative h-60 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5oOzvoeuGNHwGruq4fmfY4hzByXnJoB27WvKmuqBDb3WF0AiVh0NKXF35Bfvbq9Dp8O9Bh0vvTtPznkYil4kAookJYTAFm4NYoyITGTgHDb7MIhH1d05rLDye50Ze_0nITigU528d9XvAHvur2WsPRVy50qBbUTUpihlhRFW7DTd59OMMP9rcJr8llzfy5-LcPtmyhFo0ayfnGmB9fa6f5HGxAg0zeWsFIBrbfuvSZLjBSD-aN00g" alt="NH7 Weekender Pop-Up Market at Mahalakshmi Lawns Pune" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-gutter-md left-gutter-md">
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-forest text-white font-label text-label-sm uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-white" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm">LIVE</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-mist-soft font-label text-label-sm text-graphite" data-design-text-token="label-sm">Concert &amp; Merch</span>
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-forest-tint font-label text-label-sm text-forest-ink tabular-nums" data-design-text-token="label-sm">52 Digital Booths Open</span>
+                    </div>
+                    <h3 class="font-headline text-headline-md text-graphite" data-design-text-token="headline-md">NH7 Weekender Pop-Up Market — Pune</h3>
+                    <div class="flex flex-wrap items-center gap-gutter-md text-graphite-muted">
+                      <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">location_on</span>
+                        Mahalakshmi Lawns, Pune
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-mist flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-graphite-muted tabular-nums" data-design-text-token="mono-sm">Avg. pickup wait: 3 mins</span>
+                  <a href="../event-details-minimal/PopAndPickEventDetails.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg h-11 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors">
+                    <span data-design-text-token="label-lg">Explore Event Stalls</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+          </div>
+
+          <!-- Upcoming & Featured Events Grid -->
+          <div class="flex flex-col gap-gutter-lg pt-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-graphite" data-design-text-token="headline-lg">Upcoming &amp; Featured Events</h2>
+                <p class="font-body text-body-md text-graphite-muted mt-gutter-xs" data-design-text-token="body-md">Preview participating vendor booths and pre-order before gates open.</p>
+              </div>
+              <span id="results-count" class="font-mono text-mono-sm text-graphite-muted tabular-nums" data-design-text-token="mono-sm">Showing 3 events</span>
+            </div>
+
+            <div id="upcoming-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+              <!-- Upcoming Card 1: College Fest 2026 — Delhi -->
+              <article data-city="Delhi" data-category="college" class="event-card group h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between hover:border-forest transition-colors">
+                <div>
+                  <div class="relative h-52 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBk-LI9KV2N1Hqx-qaswia21q6t2JeXVnHQMTUNHjBH3ZOj-ZkGhD_3my-OW2P5u1RlEBrd-z2466ugSKqFnXaBrNLHB0SxIhhxbqwyZ18MtPuIvXvDfEgrr7vbRloqf3sfTt2-nxuangWw6sBRyoy3njhf0acK-qOUJXlKBDKHdVKK7fJKrMyLtqz-rvLa-wODAN9ITU4HDprsHTSB_rLUwvBcdlADHsvsC9reKMz5HIcElYM7l6J3I-7R" alt="College Fest 2026 outdoor campus booths in Delhi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-gutter-md left-gutter-md">
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-white/95 border border-mist font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">UPCOMING</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-forest-ink" data-design-text-token="label-sm">College Festival</span>
+                      <span class="font-mono text-mono-sm text-graphite-muted tabular-nums" data-design-text-token="mono-sm">32 Vendors</span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">College Fest 2026 — Delhi</h3>
+                    <div class="flex flex-col gap-gutter-xs text-graphite-muted">
+                      <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                        North Campus Grounds, Delhi
+                      </p>
+                      <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+                        Jan 24, 2027
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg">
+                  <button type="button" data-event-trigger="College Fest 2026 — Delhi" class="inline-flex items-center justify-center gap-gutter-xs w-full h-11 rounded-full bg-mist-soft text-graphite font-label text-label-lg hover:bg-forest hover:text-white transition-colors">
+                    <span data-design-text-token="label-lg">Explore Event</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Upcoming Card 2: Food Carnival — Bangalore -->
+              <article data-city="Bangalore" data-category="food" class="event-card group h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between hover:border-forest transition-colors">
+                <div>
+                  <div class="relative h-52 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRpOIPHtuxJ9iVnMWdnYQr2VciHsn5f2pBZ7CYw6DvpG8Ils31mSTYMgLwzTcFkPYMOAxVqMj6V59N0NVkSBC1KM7_0qbyp0qlyVIIqk6HdcTuICdnECUhfKTz2n6yjhCONwCxz2Br9VLYwrqtnDnN-4px-6rtNFCLV7osiTUpFHW_CiV7k_l6OMpJxl0Iq2eWhIcQiAPTZC0jhCn8LC7amM9T8wNUIo-pV-BoOeQb5mo3Zat0kkPbrFNTKA" alt="Food Carnival artisanal street food stalls in Bangalore" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-gutter-md left-gutter-md">
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-white/95 border border-mist font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">UPCOMING</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-forest-ink" data-design-text-token="label-sm">Food Festival</span>
+                      <span class="font-mono text-mono-sm text-graphite-muted tabular-nums" data-design-text-token="mono-sm">64 Vendors</span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Food Carnival — Bangalore</h3>
+                    <div class="flex flex-col gap-gutter-xs text-graphite-muted">
+                      <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                        Palace Grounds, Bangalore
+                      </p>
+                      <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+                        Feb 06, 2027
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg">
+                  <button type="button" data-event-trigger="Food Carnival — Bangalore" class="inline-flex items-center justify-center gap-gutter-xs w-full h-11 rounded-full bg-mist-soft text-graphite font-label text-label-lg hover:bg-forest hover:text-white transition-colors">
+                    <span data-design-text-token="label-lg">Explore Event</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Upcoming Card 3: Indie Makers Flea — Pune -->
+              <article data-city="Pune" data-category="flea" class="event-card group h-full bg-white border border-mist rounded-xl overflow-hidden shadow-subtle flex flex-col justify-between hover:border-forest transition-colors md:col-span-2 lg:col-span-1">
+                <div>
+                  <div class="relative h-52 overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoSkA85iR5jy_p9oRxTIicixH-xcL78V7lEsZ93LmVG-xFszDoc8JMDcJ57xtvweR9iExXTQ7w9EmjaS5ETZtEAGZ2bYlR9C-RnLs779ZFm41eTSubWQsiBkeDXjfzHNtTQ0Z1iicMBttscCU1UB-4mzndR9p1e4jme93jofCzSTJAbziqa6IjfmHKz3EVuY4jJ4aqGa_oEWn3-61sYgQyVaMzmOM5TYpk70ARW7itojTlHcTGQde086IX" alt="Indie Makers Flea outdoor exhibition and craft stalls in Pune" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-gutter-md left-gutter-md">
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-white/95 border border-mist font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">UPCOMING</span>
+                    </div>
+                  </div>
+                  <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span class="font-label text-label-sm text-forest-ink" data-design-text-token="label-sm">Exhibition &amp; Flea</span>
+                      <span class="font-mono text-mono-sm text-graphite-muted tabular-nums" data-design-text-token="mono-sm">40 Vendors</span>
+                    </div>
+                    <h3 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Indie Makers Flea — Pune</h3>
+                    <div class="flex flex-col gap-gutter-xs text-graphite-muted">
+                      <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                        Koregaon Park Courtyard, Pune
+                      </p>
+                      <p class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums" data-design-text-token="body-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+                        Feb 14, 2027
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-gutter-lg pb-gutter-lg">
+                  <button type="button" data-event-trigger="Indie Makers Flea — Pune" class="inline-flex items-center justify-center gap-gutter-xs w-full h-11 rounded-full bg-mist-soft text-graphite font-label text-label-lg hover:bg-forest hover:text-white transition-colors">
+                    <span data-design-text-token="label-lg">Explore Event</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How Attendees Discover Stalls, Order & Collect -->
+      <section id="how-it-works" class="px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto bg-white border border-mist rounded-xl p-gutter-lg md:p-gutter-xl lg:p-section-sm flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-graphite text-balance" data-design-text-token="headline-lg">
+              From discovery to stall pickup in three steps
+            </h2>
+            <p class="font-body text-body-md text-graphite-muted text-pretty" data-design-text-token="body-md">
+              Every physical stall at a POP &amp; PICK event has a synced digital booth so you spend more time at the stage and less time in line.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full rounded-lg bg-off-white border border-mist p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-forest-tint text-forest-ink">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+              </span>
+              <h3 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Discover an event</h3>
+              <p class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md">
+                Select the concert, festival, or flea market you are attending to view all participating venue stalls.
+              </p>
+            </article>
+
+            <article class="h-full rounded-lg bg-off-white border border-mist p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-forest-tint text-forest-ink">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+              </span>
+              <h3 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Explore digital vendor booths</h3>
+              <p class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md">
+                Browse food menus, official tour merch, and independent crafts with live stock counts and transparent pricing.
+              </p>
+            </article>
+
+            <article class="h-full rounded-lg bg-off-white border border-mist p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-forest-tint text-forest-ink">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+              </span>
+              <h3 class="font-title text-title-lg text-graphite" data-design-text-token="title-lg">Order online &amp; collect at the stall</h3>
+              <p class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md">
+                Pay securely from your phone and walk up to the express pickup counter with your digital order pass.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Separate Entry Points for Organizers & Vendors -->
+      <section id="partners" class="px-gutter-md md:px-gutter-xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Organizer Entry Point -->
+          <article class="h-full bg-white border border-mist rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-subtle">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center self-start px-gutter-md py-gutter-xs rounded-full bg-mist-soft font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">
+                For Event Organizers
+              </span>
+              <h2 class="font-headline text-headline-md text-graphite text-balance" data-design-text-token="headline-md">
+                Bring your entire venue marketplace online.
+              </h2>
+              <p class="font-body text-body-md text-graphite-muted text-pretty" data-design-text-token="body-md">
+                Create your event hub, invite participating stalls, reduce crowd bottlenecks around food and merch zones, and monitor live pickup volume.
+              </p>
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-xs">
+                <li class="flex items-center gap-gutter-sm font-body text-body-sm text-graphite" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">check</span>
+                  Centralized vendor onboarding &amp; stall directory
+                </li>
+                <li class="flex items-center gap-gutter-sm font-body text-body-sm text-graphite" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-title-md text-forest" aria-hidden="true">check</span>
+                  Shorter physical queues across high-traffic zones
+                </li>
+              </ul>
+            </div>
+            <div>
+              <a href="#organizer-signup" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl h-11 rounded-full border border-graphite text-graphite font-label text-label-lg hover:bg-graphite hover:text-white transition-colors">
+                <span data-design-text-token="label-lg">Host an Event</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Vendor Entry Point -->
+          <article class="h-full bg-white border border-mist rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-subtle">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center self-start px-gutter-md py-gutter-xs rounded-full bg-forest-tint font-label text-label-sm text-forest-ink uppercase tracking-wider" data-design-text-token="label-sm">
+                For Stall Vendors
+              </span>
+              <h2 class="font-headline text-headline-md text-graphite text-balance" data-design-text-token="headline-md">
+                Your stall deserves the spotlight.
+              </h2>
+              <p class="font-body text-body-md text-graphite-muted text-pretty" data-design-text-token="body-md">
+                Join upcoming events, launch a digital booth in minutes, upload products, set your own prices, manage live stock, and receive pre-paid orders.
+              </p>
+              <div class="rounded-lg overflow-hidden border border-mist h-40">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6CWS15CyI-IwyWx89WH-EIDNII-Kql30P14H6JRA_kXC40hBuh6JXBmZoK-YY3jscKqcB0lGQhbUO6CK2mi0kQsWy6sWq6uGCU6zD0yZwN8991QkP7Qui0qFANecpKR9G-iWp1Mj3tjAJEWWsmBBFqZox0ww2ja8INSv1sMOeXW72qCq6648vA7brKcUAB-PST_wIZ1Ty9_Tz4tqxYQZZgUXCFbp6CYMoBHT_k0MaG_xi-_bGwPJU_xVws1YuMAk" alt="Vendor handing a pre-paid order to an attendee at a pop-up stall" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div>
+              <a href="#vendor-signup" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl h-11 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover transition-colors">
+                <span data-design-text-token="label-lg">Start Selling</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="px-gutter-md md:px-gutter-xl py-gutter-xl border-t border-mist bg-white">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <a href="#home" class="inline-flex items-center gap-gutter-sm self-start">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-forest text-white">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+              </span>
+              <span class="font-display text-title-lg text-graphite" data-design-text-token="title-lg">POP &amp; PICK</span>
+            </a>
+            <p class="font-body text-body-sm text-graphite-muted max-w-sm" data-design-text-token="body-sm">
+              An event-centred marketplace connecting physical pop-up stalls with digital ordering and express venue pickup.
+            </p>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Explore</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="#live-events" class="hover:text-graphite" data-design-text-token="body-sm">Live Events</a></li>
+              <li><a href="#categories" class="hover:text-graphite" data-design-text-token="body-sm">Categories</a></li>
+              <li><a href="#how-it-works" class="hover:text-graphite" data-design-text-token="body-sm">How It Works</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Partners &amp; Support</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="#partners" class="hover:text-graphite" data-design-text-token="body-sm">For Organizers</a></li>
+              <li><a href="#partners" class="hover:text-graphite" data-design-text-token="body-sm">For Stall Vendors</a></li>
+              <li><a href="#help" class="hover:text-graphite" data-design-text-token="body-sm">Pickup Support</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm text-graphite uppercase tracking-wider" data-design-text-token="label-sm">Legal</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-graphite-muted">
+              <li><a href="#privacy" class="hover:text-graphite" data-design-text-token="body-sm">Privacy Policy</a></li>
+              <li><a href="#terms" class="hover:text-graphite" data-design-text-token="body-sm">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-mist flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-graphite-muted" data-design-text-token="body-sm">© 2026 POP &amp; PICK. All rights reserved.</p>
+          <p class="font-mono text-mono-sm text-graphite-muted" data-design-text-token="mono-sm">Event-First Marketplace</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Event Preview Modal -->
+  <div id="event-preview-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md">
+    <div id="event-modal-backdrop" class="fixed inset-0 bg-graphite/45"></div>
+    <div class="relative z-10 w-full max-w-md bg-white border border-mist rounded-xl p-gutter-xl shadow-subtle flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span class="font-label text-label-sm uppercase tracking-wider text-forest-ink" data-design-text-token="label-sm">Event Marketplace</span>
+          <h3 id="event-modal-title" class="font-title text-title-lg text-graphite mt-gutter-xs" data-design-text-token="title-lg">Event Details</h3>
+        </div>
+        <button id="event-modal-close" type="button" aria-label="Close event preview" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-mist text-graphite hover:border-forest">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-md text-graphite-muted" data-design-text-token="body-md">
+        Participating vendor booths, stall menus, and express pickup checkout for this event open on the Event Details page.
+      </p>
+      <button id="event-modal-done" type="button" class="inline-flex items-center justify-center w-full h-11 rounded-full bg-forest text-white font-label text-label-lg hover:bg-forest-hover">
+        <span data-design-text-token="label-lg">Got It</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Navigation Drawer
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.add('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+      mobileLinks.forEach(function (link) { link.addEventListener('click', closeDrawer); });
+
+      // Theme Toggle (Light / Dark icon state)
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-toggle-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = themeBtn.getAttribute('aria-pressed') === 'true';
+          themeBtn.setAttribute('aria-pressed', String(!isDark));
+          themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+        });
+      }
+
+      // Near Me GPS Filter Button
+      var nearMeBtn = document.getElementById('near-me-btn');
+      if (nearMeBtn) {
+        nearMeBtn.addEventListener('click', function () {
+          var isActive = nearMeBtn.getAttribute('aria-pressed') === 'true';
+          nearMeBtn.setAttribute('aria-pressed', String(!isActive));
+          nearMeBtn.classList.toggle('bg-forest', !isActive);
+          nearMeBtn.classList.toggle('text-white', !isActive);
+          nearMeBtn.classList.toggle('bg-mist-soft', isActive);
+          nearMeBtn.classList.toggle('text-graphite-muted', isActive);
+          var target = document.getElementById('live-events');
+          if (!isActive && target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // Interactive Event Search, City Filter & Category Filter
+      var searchForm = document.getElementById('event-search-form');
+      var searchInput = document.getElementById('event-search-input');
+      var cityPills = document.querySelectorAll('.city-pill');
+      var catPills = document.querySelectorAll('.cat-pill');
+      var eventCards = document.querySelectorAll('.event-card');
+      var upcomingGrid = document.getElementById('upcoming-events-grid');
+      var resultsCount = document.getElementById('results-count');
+
+      var activeCity = 'all';
+      var activeCat = 'all';
+
+      function filterEvents() {
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var visibleUpcoming = 0;
+        eventCards.forEach(function (card) {
+          var city = card.getAttribute('data-city') || '';
+          var cat = card.getAttribute('data-category') || '';
+          var text = card.textContent.toLowerCase();
+          var cityMatch = activeCity === 'all' || city === activeCity;
+          var catMatch = activeCat === 'all' || cat === activeCat;
+          var queryMatch = !query || text.indexOf(query) !== -1;
+          if (cityMatch && catMatch && queryMatch) {
+            card.classList.remove('hidden');
+            if (upcomingGrid && upcomingGrid.contains(card)) {
+              visibleUpcoming++;
+            }
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        if (resultsCount) {
+          resultsCount.textContent = 'Showing ' + visibleUpcoming + (visibleUpcoming === 1 ? ' event' : ' events');
+        }
+      }
+
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          filterEvents();
+          var target = document.getElementById('live-events');
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener('input', filterEvents);
+      }
+
+      cityPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCity = pill.getAttribute('data-city-filter') || 'all';
+          cityPills.forEach(function (p) {
+            var isSelected = p === pill;
+            p.classList.toggle('bg-forest', isSelected);
+            p.classList.toggle('text-white', isSelected);
+            p.classList.toggle('bg-white', !isSelected);
+            p.classList.toggle('border', !isSelected);
+            p.classList.toggle('border-mist', !isSelected);
+            p.classList.toggle('text-graphite', !isSelected);
+          });
+          filterEvents();
+        });
+      });
+
+      catPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeCat = pill.getAttribute('data-cat-filter') || 'all';
+          catPills.forEach(function (p) {
+            var isSelected = p === pill;
+            p.classList.toggle('bg-forest', isSelected);
+            p.classList.toggle('text-white', isSelected);
+            p.classList.toggle('bg-white', !isSelected);
+            p.classList.toggle('border', !isSelected);
+            p.classList.toggle('border-mist', !isSelected);
+            p.classList.toggle('text-graphite', !isSelected);
+          });
+          filterEvents();
+        });
+      });
+
+      // Event Preview Modal
+      var modal = document.getElementById('event-preview-modal');
+      var modalTitle = document.getElementById('event-modal-title');
+      var modalClose = document.getElementById('event-modal-close');
+      var modalDone = document.getElementById('event-modal-done');
+      var modalBackdrop = document.getElementById('event-modal-backdrop');
+      var eventTriggers = document.querySelectorAll('[data-event-trigger]');
+
+      function openModal(title) {
+        if (!modal) return;
+        if (modalTitle) modalTitle.textContent = title;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      eventTriggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-event-trigger') || 'Event Details');
+        });
+      });
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (modalDone) modalDone.addEventListener('click', closeModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>
